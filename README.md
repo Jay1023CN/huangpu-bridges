@@ -1,6 +1,6 @@
 <div align="center">
 
-![把黄浦江搬上桌：南浦大桥 Blender 微缩模型，可见斜拉主桥与浦西盘旋引桥](media/readme/huangpu-cover.jpg)
+![把黄浦江搬上桌：南浦大桥 Blender 微缩模型，可见斜拉主桥与浦西盘旋引桥](media/readme/jiang-hero.jpg)
 
 # 把黄浦江搬上桌
 
@@ -16,8 +16,8 @@
 ## 先从南浦开始
 
 <div align="center">
-<a href="bridges/nanpu/nanpu.blend"><img src="media/readme/open-blend.png" width="360" alt="01 Blender 工程：打开完整桌模，编辑灯光、材质和机位"></a>
-<a href="bridges/nanpu/nanpu.glb"><img src="media/readme/use-glb.png" width="360" alt="02 GLB 单桥：导入 Blender 或 glTF 查看器，不含底座和灯光"></a>
+<a href="bridges/nanpu/nanpu.blend"><img src="media/readme/jiang-blend.jpg" width="360" alt="01 Blender 工程：打开完整桌模，编辑灯光、材质和机位"></a>
+<a href="bridges/nanpu/nanpu.glb"><img src="media/readme/jiang-glb.jpg" width="360" alt="02 GLB 单桥：导入 Blender 或 glTF 查看器，不含底座和灯光"></a>
 </div>
 
 浦西的引桥绕出一圈，桥面再抬升至主跨。打开工程，可以分别查看 **H 形桥塔与斜拉索、盘旋引桥、浦东接桥**。江面底座和摄影棚单独分组，可一键隐藏。
@@ -26,11 +26,27 @@
 
 <sub>南浦大桥 · 来自发行版 Blender 工程的实际渲染。点图看原图。</sub>
 
+## 换三个角度看南浦
+
+**浦西盘旋引桥**｜从斜上方看匝道绕行、抬升，再接上主桥。
+
+![南浦大桥微缩模型的浦西盘旋引桥近景](media/readme/nanpu-spiral.jpg)
+
+**主桥侧影**｜从低机位看两座桥塔、斜拉索和桥面之间的关系。
+
+![南浦大桥微缩模型的低机位侧影](media/readme/nanpu-span.jpg)
+
+**桌模俯视**｜看浦西匝道、江面和浦东接桥如何落在同一块底座上。
+
+![从顶部俯视南浦大桥微缩模型和江面底座](media/readme/nanpu-plan.jpg)
+
+<sub>这三帧均从 v0.1.0 的 Blender 工程重新出图。封面的江面氛围图为 AI 生成，桥体来自同一工程。</sub>
+
 ## 沿江索引
 
 <div align="center">
 
-<img src="media/readme/river-index.png" width="450" alt="自上游至下游：闵浦三桥、闵浦二桥、闵浦大桥、徐浦大桥、卢浦大桥、南浦大桥、杨浦大桥。南浦是当前唯一开放下载的模型。顺序示意，不是实测地图。">
+<img src="media/readme/jiang-index.jpg" width="450" alt="自上游至下游：闵浦三桥、闵浦二桥、闵浦大桥、徐浦大桥、卢浦大桥、南浦大桥、杨浦大桥。南浦是当前唯一开放下载的模型。顺序示意，不是实测地图。">
 
 </div>
 
