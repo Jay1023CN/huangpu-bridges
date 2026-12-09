@@ -1,0 +1,18 @@
+{
+  "blender_version": "4.3.2",
+  "blend_reopened": true,
+  "scene_collections": [
+    "01  主桥 · Main span",
+    "02  浦西盘旋引桥 · Spiral",
+    "03  浦东接桥 · Approach",
+    "04  可独立底座 · River plinth",
+    "05  摄影棚 · Studio"
+  ],
+  "cameras": 4,
+  "blend_materials": 31,
+  "external_image_files": [],
+  "external_fonts": [],
+  "glb_reimported": true,
+  "glb_mesh_objects": 74,
+  "glb_triangles": 80936
+}
