@@ -1,5 +1,5 @@
 {
-  "mesh_objects": 1519,
+  "mesh_objects": 1584,
   "has_active_camera": true,
   "cameras": 3,
   "external_files": [],
@@ -7,5 +7,6 @@
   "blend_reopened": true,
   "glb_reimported": true,
   "glb_mesh_objects": 160,
-  "glb_triangles": 223336
+  "glb_triangles": 223336,
+  "scene_note": "This public file has the modeled freighter; the footage-style image also uses a private mapped location and a CC0 sky environment."
 }

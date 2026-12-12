@@ -42,9 +42,9 @@
 <a href="bridges/lupu/detail.jpg"><img src="bridges/lupu/detail.jpg" width="46%" alt="卢浦大桥斜向桥面近景，展示题字、钢拱和吊杆"></a>
 </div>
 
-从水面看整座拱，再沿车道看吊杆和题字。卢浦的 Blender 工程内含水面、两岸、天光和机位；GLB 只保留桥和接线。两岸建筑与植被为示意重建，图像为 Blender 渲染。
+从水面看主跨，顺着近船的吃水线看船身和尾流。云来自同一张天光 HDR，水面的倒影也由它照亮。公开 Blender 工程含桥、船与可编辑的展示场景；GLB 只保留桥和接线。渲染所用私人地理场景未公开。
 
-[同机位前后对照](media/lupu-bank-comparison.jpg) · [实拍参考与重渲命令](bridges/lupu/README.md)
+[船身与水线近景](bridges/lupu/waterline.jpg) · [上一轮同机位对照](media/lupu-bank-comparison.jpg) · [实拍参考与重渲命令](bridges/lupu/README.md)
 
 ## 走近看
 

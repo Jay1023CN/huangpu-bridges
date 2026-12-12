@@ -729,7 +729,150 @@ def lighter(x,y,t):
   for i in range(-3,4):box('Window frames','Aluminium',i*.011,-.25,h+.05,.0018,.071,.013)
  box('Radio mast','Pale steel',0,-.252,.103,.002,.002,.042)
  box('Radar','Pearl',0,-.252,.119,.021,.005,.004)
-lighter(.355 if is_lupu else -.64,-2.01 if is_lupu else -3.56,1.21)
+# BEGIN SHIP | Synthetic loaded inland freighter; proportions in metres.
+# The original drive direction, placement and presentation camera are unchanged.
+def huangpu_freighter():
+ rng=random.Random(526)
+ for ma,h,r,k in [('River blue','253A45',.54,.19),('Immersion','623930',.63,.04),
+  ('Oxide plate','874635',.63,.06),('Boot top','4F3029',.63,.12),('Deck green','42564E',.68,.08),
+  ('Raw teak','746756',.73,.08),('Scupper','1F292C',.73,.1),('Rubbing steel','30383C',.5,.38),
+  ('Hatch canvas','6B7470',.86,.03),('Hatch seam','484D4B',.8,0),('Shipside enamel','DBDFDB',.43,.18),
+  ('Bridge blue','294355',.13,.55),('Bridge grey','536B73',.15,.61),('Window rubber','1B2529',.77,.04),
+  ('Vent blade','57686A',.63,.24),('Orange buoy','D8662E',.49,0),('Chafe','8C735F',.64,.13),
+  ('Boat cordage','BAA982',.81,0),('Zinc rail','939B9B',.44,.42),('Fender','212223',.82,.02)]:
+  m[ma]=mat(ma,h,r,k)
+ for ma,h1,h2,scale,depth in [
+  ('River blue','162834','41535A',64,.00036),('Boot top','492D22','9B5740',87,.00040),
+  ('Deck green','253933','50675E',63,.00028),('Shipside enamel','BCBEB2','F1F3EC',44,.00019),
+  ('Hatch canvas','495952','8C9684',51,.00034),('Rubbing steel','1D2226','494C48',71,.00030)]:
+  weather(ma,h1,h2,scale,depth)
+ def P(x,y,z):return (.355+.0121*x,-2.01+.0121*y,.0121*z)
+ def box(n,ma,x,y,z,w,d,h):bv(base,'Barge | '+n,ma,P(x,y,z),(.0121*w,.0121*d,.0121*h))
+ def rod(n,ma,a,b,r,k=7):beam(base,'Barge | '+n,ma,P(*a),P(*b),r*.0121,k)
+ def ring(n,ma,p,ax,ay,r,thick,k=16):
+  def point(a):return tuple(Vector(p)+r*(cos(a)*Vector(ax)+sin(a)*Vector(ay)))
+  for j in range(k):rod(n,ma,point(j*2*pi/k),point((j+1)*2*pi/k),thick,6)
+ def strip(n,ma,a,b,w,h):between_box(base,'Barge | '+n,ma,P(*a),P(*b),.0121*w,.0121*h)
+ # Slab sides only through the parallel midbody. The stern and forefoot taper
+ # underwater independently of the flared upper plates and overhanging bow.
+ stations=[(-38,3.02,2.83),(-37.4,4.40,2.76),(-35.2,5.7,2.60),(-32.4,6.30,2.47),
+           (-29.7,6.35,2.40),(-19,6.35,2.30),(14,6.35,2.28),(22,6.34,2.33),(25,6.27,2.41),
+           (28,6.06,2.59),(31,5.55,2.92),(33.5,4.69,3.26),(35.3,3.48,3.62),(36.4,2.27,3.77),(37.1,.37,3.91)]
+ def halfwidth(y,w,z):
+  loss=max(0,(y-22)/15)**2*.71+max(0,(-y-31)/7)**2*.46
+  return w*(1-loss*max(0.,1-z/4))*(.98 if z<0 else 1.)
+ def slab(n,ma,z0,z1,extra=0):
+  bands=[]
+  for y,w,h in stations:
+   lo,hi=z0(h),z1(h)
+   bands.append([P(side*(halfwidth(y,w,z)+extra),y,z) for side,z in [(-1,lo),(1,lo),(1,hi),(-1,hi)]])
+  sec_tube(base,'Barge | '+n,ma,bands)
+ slab('Bilge and waterline','Immersion',lambda h:-1.33,lambda h:.085)
+ slab('Weathered boot stripe','Boot top',lambda h:.085,lambda h:.51)
+ slab('Flared topsides','River blue',lambda h:.51,lambda h:h-.08)
+ slab('Green working deck','Deck green',lambda h:h-.08,lambda h:h)
+ slab('Gunwale rub rail','Rubbing steel',lambda h:h-.22,lambda h:h-.1,.075)
+ for s in [-1,1]:
+  for a,b in zip(stations,stations[1:]):
+   p,w,h=a;q,v,j=b
+   strip('Cap rail','Zinc rail',(s*w,p,h+.63),(s*v,q,j+.63),.094,.080)
+   strip('Low bulwark','River blue',(s*w,p,h+.30),(s*v,q,j+.30),.1,.604)
+   strip('Chine guard','Rubbing steel',(s*halfwidth(p,w,1.54),p,1.54),(s*halfwidth(q,v,1.54),q,1.54),.115,.146)
+  for j in range(23):
+   y=-28+j*2.30
+   box('Freeing port','Scupper',s*6.396,y,2.51,.022,.54,.136)
+   box('Plate butt','Rubbing steel',s*6.358,y+.42,1.32,.018,.025,1.67)
+  for j in range(110):
+   y=rng.uniform(-28,21.5);z=rng.choice([.48,1.52,2.10,2.51]);h=rng.uniform(.031,.50)
+   ma=rng.choice(['Oxide plate','Chafe','Rubbing steel','Scupper'])
+   box('Rain streak',ma,s*(6.358 if z<2.2 else 6.402),y,z-h/2,rng.uniform(.01,.018),rng.uniform(.021,.091),h)
+  # Rubber tyre fenders suspended from small chain loops.
+  for y in [-28,-24,-18,-9,1,10,18]:
+   h=1.42+rng.uniform(-.19,.21)
+   for d in [-1,1]:rod('Fender chain','Zinc rail',(s*6.46,y+.28*d,h+.33),(s*6.40,y+.50*d,2.95),.024,5)
+   ring('Tyre fender','Fender',(s*6.55,y,h),(0,1,0),(0,0,1),.48,.145,12)
+  for j in range(8):
+   box('Draft ticks','Shipside enamel',s*6.38,-25.8,.24+j*.175,.038,.22 if j%2 else .35,.049)
+  for y in [-34.1,29.1,32.1]:
+   x=s*(4.44 if y<0 else (4.98 if y<30 else 4.23));z=2.62 if y<0 else (2.89 if y<30 else 3.18)
+   box('Bitts plate','Rubbing steel',x,y,z,.66,1.31,.14)
+   for d in [-.38,.38]:
+    rod('Bitt','Rubbing steel',(x,y+d,z),(x,y+d,z+.62),.149,10)
+    rod('Bitt top','Zinc rail',(x,y+d,z+.58),(x,y+d,z+.66),.202,10)
+ # Raised hatch coaming and differentially sagged green-grey textile covers.
+ box('Coaming','River blue',0,2.15,3.34,10.14,45.60,2.18)
+ for s in [-1,1]:
+  box('Rust cap','Oxide plate',s*5.12,2.15,4.39,.25,45.88,.16)
+  for j in range(39):
+   y=-20.36+1.18*j
+   box('Coaming ribs','Deck green',s*5.12,y,3.44,.186,.12,1.85)
+  for j in range(18):
+   y=-20+j*2.62
+   rod('Walkway stanchion','Zinc rail',(s*5.86,y,2.32),(s*5.86,y,3.51),.032)
+  for z in [3.07,3.5]:rod('Walkway handrail','Zinc rail',(s*5.86,-20,z),(s*5.86,24.55,z),.026)
+ for j in range(9):
+  yy=-20.54+5.06*j
+  covers=[]
+  for q in range(9):
+   y=yy+5.04*q/8;w=5.13;z=4.60-.114*sin(q*pi/8)+rng.uniform(-.033,.032)
+   covers.append([P(x,y,h) for x,h in [(-w,4.39),(w,4.39),(w,z),(2,z+.32),(0,z+.45),(-2,z+.32),(-w,z)]])
+  sec_tube(base,'Barge | Soft covers','Hatch canvas',covers)
+  for s in [-1,1]:
+   rod('Cover seam','Hatch seam',(0,yy,5.075),(s*5.17,yy,4.62),.047)
+   rod('Cover tie','Boat cordage',(s*5.17,yy,4.62),(s*5.38,yy+.68,3.05),.037)
+   rod('Cover tie','Boat cordage',(s*5.38,yy+.68,3.05),(s*5.17,yy+1.36,4.62),.037)
+ # Wheelhouse stepped above a low, wider accommodation deck. Standing
+ # glazing is split into separate panes; there is no continuous black stripe.
+ box('After accommodation','Shipside enamel',0,-28.16,3.76,9.96,9.64,2.89)
+ box('Promenade awning','Deck green',0,-28.16,5.24,11.34,10.47,.24)
+ box('Aft upper cabin','Shipside enamel',0,-27.22,6.32,8.31,5.81,2.27)
+ box('Navigation deck','Shipside enamel',0,-26.38,7.52,10.04,6.98,.29)
+ box('Bridge base','Shipside enamel',0,-25.68,8.07,7.95,4.94,1.03)
+ box('Pilot roof','Shipside enamel',0,-25.42,10.14,9.08,6.35,.26)
+ box('Pilot roof rim','Deck green',0,-25.42,10.29,9.19,6.45,.116)
+ for s in [-1,1]:
+  for j in range(5):
+   y=-31.48+j*1.69
+   box('Porthole frame','Window rubber',s*4.99,y,4.06,.08,.94,.93)
+   box('Porthole','Bridge blue',s*5.04,y,4.06,.04,.80,.79)
+  for j in range(4):
+   box('Upper window','Bridge blue',s*4.17,-29.14+j*1.27,6.54,.08,.84,.86)
+   box('Pilot glass','Bridge grey' if j==1 else 'Bridge blue',s*3.97,-27.36+j*1.26,9.23,.098,1.204,1.52)
+  for j in range(5):
+   box('Pilot mullion','Shipside enamel',s*3.971,-28+j*1.259,9.23,.133,.081,1.54)
+  for j in range(7):
+   box('Bridge glazing','Bridge blue' if j%3 else 'Bridge grey',-3.39+1.13*j,-25.56+s*2.52,9.23,1.065,.09,1.53)
+   box('Bridge frame','Shipside enamel',-3.955+1.13*j,-25.56+s*2.52,9.23,.080,.133,1.53)
+  for z,y0,y1,w in [(5.38,-33.1,-23.19,5.47),(7.62,-29.61,-23.18,4.96)]:
+   for j in range(8):
+    y=y0+(y1-y0)*j/7
+    rod('Rail posts','Shipside enamel',(s*w,y,z),(s*w,y,z+1.04),.034)
+   for h in [.5,1.04]:rod('Rail','Shipside enamel',(s*w,y0,z+h),(s*w,y1,z+h),.031)
+  ring('Life ring','Orange buoy',(s*5.54,-26.1,5.95),(0,1,0),(0,0,1),.415,.102,16)
+  rod('Stack','Rubbing steel',(s*3.80,-32,5.31),(s*3.80,-32,8.69),.358,12)
+  rod('Stack collar','Oxide plate',(s*3.8,-32,7.3),(s*3.8,-32,7.95),.364,12)
+  box('Nav light bracket','River blue',s*4.26,-25.82,10.48,.40,.62,.31)
+  # Bow anchor windlass, bollards and a pair of mooring line reels.
+  rod('Windlass axle','Rubbing steel',(s*.42,29.30,3.64),(s*2.33,29.30,3.64),.43,12)
+  for u in [.42,1.53,2.36]:rod('Winch drum flange','River blue',(s*u,29.30,3.64),(s*(u+.12),29.30,3.64),.63,12)
+  box('Winch bedding','Deck green',s*1.58,29.30,3.16,2.66,1.69,.56)
+  for j in range(9):
+   rod('Foredeck rail','Zinc rail',(s*4.71,25+j*.95,2.60),(s*4.71,25+j*.95,4.28),.043)
+  rod('Foredeck rail','Zinc rail',(s*4.71,25,4.28),(s*4.71,32.6,4.28),.043)
+  box('Aft vents','Vent blade',s*3.32,-33.02,3.62,1.76,.11,1.18)
+  for j in range(6):box('Vent blade','Shipside enamel',s*3.32,-33.10,3.13+.18*j,1.74,.1,.052)
+ for j in range(3):box('Stern windows','Bridge grey',-1.85+j*1.85,-33.01,4.12,1.15,.1,.91)
+ for j in range(5):box('Upper stern window','Bridge blue',-2.95+j*1.47,-30.16,6.54,1,.116,.92)
+ rod('Mast','Shipside enamel',(0,-25.38,10.33),(0,-25.38,14.86),.088,9)
+ rod('VHF whip','Zinc rail',(0,-25.38,14.85),(0,-25.38,16.32),.031)
+ box('Scanner mount','Shipside enamel',0,-25.38,12.11,1.56,.48,.31)
+ box('Radar','Shipside enamel',0,-25.38,12.46,2.18,.33,.26)
+ rod('Jack staff','Zinc rail',(0,34.21,3.46),(0,34.21,6.61),.046)
+ for s in [-1,1]:
+  rod('Stay','Zinc rail',(0,-25.38,14.02),(s*3.61,-26.5,10.32),.024)
+  rod('Antenna','Zinc rail',(s*3.60,-27,10.32),(s*3.60,-27,12.74),.025)
+huangpu_freighter()
+# END SHIP
 lighter(1.34,1.81,.92)
 
 for (coll,n,ma),(vv,ff) in batch.items():
@@ -815,28 +958,51 @@ ve.inputs['Anisotropy'].default_value=.24
 mo=mtn.new('ShaderNodeOutputMaterial')
 mist_air.node_tree.links.new(ve.outputs[0],mo.inputs['Volume'])
 air.data.materials.append(mist_air)
-# The hero's closer cargo ship is shown underway. A narrow v-shaped normal
-# wake sits behind the modeled stern, with no flat white geometry.
-def op(name,mode,a,b=None):
-    no=nodes.new('ShaderNodeMath');no.label=name;no.operation=mode
-    for i,value in enumerate((a,b)):
-        if value is None:continue
-        if isinstance(value,(int,float)):no.inputs[i].default_value=value
-        else:wlink(value,no.inputs[i])
-    return no.outputs[0]
-wet=nodes.new('ShaderNodeSeparateXYZ');wlink(t.outputs['Object'],wet.inputs[0])
-dist=op('Distance aft','SUBTRACT',-2.47,wet.outputs['Y'])
-across=op('Absolute lateral offset','ABSOLUTE',op('From ship center','SUBTRACT',wet.outputs['X'],.355))
-fork=op('Wake arms','ABSOLUTE',op('At arm','SUBTRACT',across,op('Widen downstream','MULTIPLY',dist,.247)))
-taper=op('Fade away from edge','MAXIMUM',0,op('Off wake','SUBTRACT',1,op('Narrow shore-scale wake','MULTIPLY',fork,32)))
-pos=op('Only astern','GREATER_THAN',dist,0)
-length=op('Wake dissipates','MAXIMUM',0,op('Length','SUBTRACT',1,op('Decay','MULTIPLY',dist,.44)))
-env=op('Wake amplitude','MULTIPLY',op('Aft mask','MULTIPLY',taper,pos),length)
-phase=op('Wake ripple spacing','ADD',op('Crests on axis','MULTIPLY',dist,77),op('Oblique crest','MULTIPLY',across,31))
-ridge=op('Crossing fine wake lines','MULTIPLY',op('Ripple','COSINE',phase),env)
-wp=nodes.new('ShaderNodeBump');wp.label='Shallow wake normals';wp.inputs['Strength'].default_value=.23
-wp.inputs['Distance'].default_value=.00058
-wlink(ridge,wp.inputs['Height']);wlink(last,wp.inputs['Normal']);wlink(wp.outputs[0],pb.inputs['Normal'])
+# BEGIN SHIP WAKE | use the existing river shader and its fine normal.
+def river_wash():
+ def op(mode,a,b=0):
+  no=nodes.new('ShaderNodeMath');no.operation=mode;no.label='River wash'
+  for i,v in enumerate([a,b]):
+   if isinstance(v,(int,float)):no.inputs[i].default_value=v
+   else:wlink(v,no.inputs[i])
+  return no.outputs[0]
+ def mul(a,b):return op('MULTIPLY',a,b)
+ def add(a,b):return op('ADD',a,b)
+ def sub(a,b):return op('SUBTRACT',a,b)
+ def abs1(a):return op('ABSOLUTE',a)
+ def mx(a,b):return op('MAXIMUM',a,b)
+ def smooth_band(a,w):return mx(0,sub(1,mul(abs1(a),1/w)))
+ def turb(f):
+  n=nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=f;n.inputs['Detail'].default_value=3.4
+  wlink(t.outputs['Object'],n.inputs['Vector']);return sub(n.outputs[0],.5)
+ wet=nodes.new('ShaderNodeSeparateXYZ');wlink(t.outputs['Object'],wet.inputs[0])
+ along=sub(-1.57,wet.outputs['Y']);away=sub(along,.885);x=abs1(sub(wet.outputs['X'],.355))
+ eddy=turb(46);fine=turb(193)
+ drift=add(x,mul(eddy,.031))
+ # Broken oblique bow waves. The shoulders start at the stem, fold around
+ # the hull and broaden toward the stern. Small crest wakes fade downstream.
+ flank=sub(drift,add(.044,mul(along,.211)))
+ bow=mul(smooth_band(flank,.024),mul(op('GREATER_THAN',along,0),smooth_band(along,1.41)))
+ cut=mul(smooth_band(sub(drift,.078),.016),smooth_band(sub(along,.42),.48))
+ # Air entrained behind the propeller dissipates in a widening fan, while
+ # the upper hull creates a pair of diverging surface ripples.
+ astern=mul(op('GREATER_THAN',away,0),smooth_band(away,1.37))
+ wash=mul(astern,mx(0,sub(1,op('DIVIDE',drift,mx(.042,add(.055,mul(.131,away)))))))
+ arm=sub(drift,add(.046,mul(away,.254)))
+ aft=mul(astern,smooth_band(arm,.061))
+ wake=add(mul(.72,cut),add(mul(.64,bow),add(mul(.63,aft),wash)))
+ crest=mul(wake,add(mul(eddy,.59),add(mul(.69,fine),mul(op('SINE',add(mul(away,81),mul(x,146))),.24))))
+ wp=nodes.new('ShaderNodeBump');wp.label='Diverging gravity ripples';wp.inputs['Strength'].default_value=.61
+ wp.inputs['Distance'].default_value=.0065
+ wlink(crest,wp.inputs['Height']);wlink(last,wp.inputs['Normal']);wlink(wp.outputs[0],pb.inputs['Normal'])
+ foam=mul(wake,mx(0,add(.43,add(mul(eddy,2.17),mul(fine,2.19)))))
+ foam_shader=nodes.new('ShaderNodeBsdfDiffuse');foam_shader.label='Air entrainment';foam_shader.inputs[0].default_value=(.70,.71,.64,1)
+ wlink(wp.outputs[0],foam_shader.inputs['Normal'])
+ sm=nodes.new('ShaderNodeMixShader');sm.label='Broken foam lines'
+ wlink(foam,sm.inputs[0]);out_node=next(i for i in nodes if i.type=='OUTPUT_MATERIAL' and i.is_active_output)
+ wlink(out_node.inputs[0].links[0].from_socket,sm.inputs[1]);wlink(foam_shader.outputs[0],sm.inputs[2]);wlink(sm.outputs[0],out_node.inputs[0])
+river_wash()
+# END SHIP WAKE
 pb.inputs['Roughness'].default_value=.138
 sc.cycles.volume_bounces=1
 sc.cycles.volume_step_rate=2.5
