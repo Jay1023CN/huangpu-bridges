@@ -22,3 +22,5 @@ blender -b --factory-startup --python-exit-code 1 \
 ## 图版与素材
 
 全景与局部均为 Blender Cycles 三维渲染，不是现场照片。河面轮廓与部分地物基于 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，ODbL。远景厂房、植被、楼高、车辆与船迹为情景补充，不反映实时交通或工程实测。天光来自 Poly Haven 的 [Wasteland Clouds (Pure Sky)](https://polyhaven.com/a/wasteland_clouds_puresky)，铺装为 [Concrete Pavement 02](https://polyhaven.com/a/concrete_pavement_02)，近岸树木为 [Tree Small 02](https://polyhaven.com/a/tree_small_02)，均为 CC0。桥名字形使用 Noto Sans CJK，遵循 SIL OFL 1.1，字形不是手书题字原迹。
+
+江面全景保留一段没有船只经过的河面，双层桥与西渡两岸仍沿用同一机位。
