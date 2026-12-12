@@ -2,23 +2,23 @@
   "blender": "4.3.2",
   "bridges": {
     "minpu3": {
-      "bytes": 7425172,
-      "sha256": "c894057002294576bc5d9abab37a377e9b8fdbb047d97a5beda8835fde0558b7",
-      "nodes": 73,
-      "meshes": 72,
-      "primitives": 72,
-      "materials": 26,
+      "bytes": 2622000,
+      "sha256": "96637e2f3cbfc7ab0422a617504b90378556044175a1c48c69d5b7f2a0fb3e1d",
+      "nodes": 117,
+      "meshes": 116,
+      "primitives": 116,
+      "materials": 37,
       "extensions_required": [],
-      "objects": 72,
-      "triangles_including_instances": 176264,
+      "objects": 116,
+      "triangles_including_instances": 246276,
       "blender_xyz_bounds": [
         [
-          -284.5,
+          -277.35,
           -27.65,
-          2.8
+          -1.2
         ],
         [
-          284.5,
+          277.35,
           27.65,
           143.1
         ]
