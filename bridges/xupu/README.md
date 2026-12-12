@@ -1,6 +1,6 @@
 # 徐浦大桥 · 从华泾望向三林
 
-[江面全景](preview.jpg) · [西向东过桥](detail.jpg) · [Blender 工程](xupu.blend) · [独立桥体 GLB](xupu.glb)
+[江面全景](preview.jpg) · [西向东过桥](detail.jpg) · [塔间题字特写](portal.jpg) · [Blender 工程](xupu.blend) · [独立桥体 GLB](xupu.glb)
 
 两座 A 形塔在江面侧看像两条窄线，转到 S20 桥面，塔腿之间的两个开口才显出来。对照[西塔向东实拍](https://commons.wikimedia.org/wiki/File:Xupu20200428.jpg)，模型把中横梁上的红色题名、顶部横梁和浅坡白顶分开制作，四个字用独立笔画构成。
 
