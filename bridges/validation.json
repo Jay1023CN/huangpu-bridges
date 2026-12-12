@@ -98,15 +98,15 @@
       "reference_scale": "1:100"
     },
     "lupu": {
-      "bytes": 1630272,
-      "sha256": "d05dd7fd5ab5d9be115312ddf4f93a8ae9d0da5fb4fb86c8f02479a56bc5a2a3",
-      "nodes": 120,
-      "meshes": 120,
-      "primitives": 120,
-      "materials": 20,
+      "bytes": 2558252,
+      "sha256": "b6bb1ed52ebcd48b035d22d01ed02a3163b40b5f606f8b8e3a60f19f63670b83",
+      "nodes": 160,
+      "meshes": 160,
+      "primitives": 160,
+      "materials": 29,
       "extensions_required": [],
-      "objects": 120,
-      "triangles_including_instances": 145300,
+      "objects": 160,
+      "triangles_including_instances": 223336,
       "blender_xyz_bounds": [
         [
           -4.745,

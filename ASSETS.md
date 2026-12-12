@@ -3,5 +3,5 @@
 - `bridges/**/build.py`、`bridges/build_minpu.py` 和 `scripts/`：MIT。
 - 仓库中的自制 BLEND、GLB 与模型渲染图：原创部分按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。署名 Jay，改作时注明修改。
 - 杨浦与闵浦组的局部桥名字形可由本地 Noto CJK 字体转换为网格；未分发字体文件。Noto CJK 字体本身使用 [SIL OFL 1.1](https://github.com/notofonts/noto-cjk/blob/main/LICENSE)。
-- README 顶图的江面氛围为 AI 生成。模型预览图来自 Blender 渲染；文档中的外部资料仅作结构参考，不纳入仓库授权。
+- 旧版南浦封面 `media/readme/jiang-hero.jpg` 的江面氛围为 AI 生成，桥体来自 Blender。当前卢浦封面和模型预览来自 Blender 渲染；文档中的外部资料仅作结构参考，不纳入仓库授权。
 - 不含全线沙盘、参考照片、OSM 底图、Hi3D 导出或第三方贴图。本授权不覆盖第三方权利、原桥设计文件或商标。

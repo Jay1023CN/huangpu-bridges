@@ -1,6 +1,6 @@
 <div align="center">
 
-![南浦大桥微缩模型：浦西盘旋引桥接入黄浦江上的斜拉主桥](media/readme/jiang-hero.jpg)
+[![卢浦大桥实景重建：从黄浦江水面看钢拱、来船与两岸](bridges/lupu/preview.jpg)](bridges/lupu/preview.jpg)
 
 # 把黄浦江搬上桌
 
@@ -9,7 +9,7 @@
 从昆阳路越江大桥的慢行道，到卢浦的拱顶步道，再到南浦的盘旋引桥。<br>
 沿着黄浦江由上游往下游走，看看七座桥怎样用不同的结构跨过同一条江。
 
-**[选一座桥](#沿江索引)**　·　[看构件近景](#走近看)　·　[重新生成模型](#重建与校验)
+**[选一座桥](#沿江索引)**　·　[看卢浦实景重渲](#卢浦实景重渲)　·　[看构件近景](#走近看)　·　[重新生成模型](#重建与校验)
 
 <sub>7 座单桥 · Blender 工程 + GLB · 造型参考和校验记录随仓库公开</sub>
 
@@ -19,7 +19,7 @@
 
 [![闵浦三桥、闵浦二桥、闵浦大桥、徐浦、卢浦和杨浦的 Blender 渲染，按上游至下游排列](media/huangpu-six-bridges.jpg)](media/huangpu-six-bridges.jpg)
 
-<sub>上图为六座新增桥的模型渲染。南浦见封面及下方的浦西匝道近景。</sub>
+<sub>上图为六座新增桥的模型渲染。南浦可看[首发桌模全景](media/nanpu-preview.jpg)和下方匝道近景；卢浦最新版见实景重渲。</sub>
 
 | 上游 → 下游 | 值得放大的地方 | 打开模型 |
 | :--- | :--- | :--- |
@@ -27,13 +27,24 @@
 | **02 闵浦二桥** | 上层走汽车，下层走地铁。放大钢桁架，可以看到轨道和六节 5 号线列车。 | [BLEND](bridges/minpu2/minpu2.blend) · [GLB](bridges/minpu2/minpu2.glb) · [预览](bridges/minpu2/detail.jpg) |
 | **03 闵浦大桥** | 同为双层桥，两层都走汽车。侧看是连续的 N 形钢桁架，底下还能找到横梁和加劲肋。 | [BLEND](bridges/minpu/minpu.blend) · [GLB](bridges/minpu/minpu.glb) · [预览](bridges/minpu/detail.jpg) |
 | **04 徐浦大桥** | 从 A 形塔沿斜拉索往下看，可以找到索接入桥面的锚套。 | [BLEND](bridges/xupu/xupu.blend) · [GLB](bridges/xupu/xupu.glb) · [预览](bridges/xupu/preview.jpg) |
-| **05 卢浦大桥** | 两片拱肋向内倾斜，吊杆从拱上挂住桥面。拱顶的步道和平台也单独建了。 | [BLEND](bridges/lupu/lupu.blend) · [GLB](bridges/lupu/lupu.glb) · [预览](bridges/lupu/preview.jpg) |
+| **05 卢浦大桥** | 两片拱肋向内倾斜，吊杆从拱上挂住桥面。拱顶的步道和平台也单独建了。 | [BLEND](bridges/lupu/lupu.blend) · [GLB](bridges/lupu/lupu.glb) · [江面全景](bridges/lupu/preview.jpg) · [拱肋近景](bridges/lupu/detail.jpg) |
 | **06 南浦大桥** | 浦西匝道一边转弯一边爬升，接上两座 H 形塔之间的主桥。 | [BLEND](bridges/nanpu/nanpu.blend) · [GLB](bridges/nanpu/nanpu.glb) · [预览](media/nanpu-preview.jpg) |
 | **07 杨浦大桥** | 菱形塔脚向上合拢；再往上能看到独立的塔冠、塔侧检修细节和成扇展开的斜拉索。 | [BLEND](bridges/yangpu/yangpu.blend) · [GLB](bridges/yangpu/yangpu.glb) · [预览](bridges/yangpu/detail.jpg) |
 
 **怎么选格式？** 想在 Blender 里编辑网格和材质，下载 **BLEND**。想导进自己的场景，选 **GLB**；它不含摄影棚灯光或展示底座。
 
 **拼到同一个场景时先统一比例。** 南浦、卢浦、徐浦的公开文件是 **1:100** 桌模；杨浦和闵浦三座桥的 GLB 是 **米制实尺**。统一成实尺场景时，把前三座 GLB 放大 100 倍。仓库提供单桥模型，不包含河道底图、桥位坐标或完整沙盘。
+
+## 卢浦实景重渲
+
+<div align="center">
+<a href="bridges/lupu/preview.jpg"><img src="bridges/lupu/preview.jpg" width="46%" alt="卢浦大桥江面视角，带钢拱、两岸和船"></a>
+<a href="bridges/lupu/detail.jpg"><img src="bridges/lupu/detail.jpg" width="46%" alt="卢浦大桥斜向桥面近景，展示题字、钢拱和吊杆"></a>
+</div>
+
+从水面看整座拱，再沿车道看吊杆和题字。卢浦的 Blender 工程内含水面、两岸、天光和机位；GLB 只保留桥和接线。两岸建筑与植被为示意重建，图像为 Blender 渲染。
+
+[同机位前后对照](media/lupu-bank-comparison.jpg) · [实拍参考与重渲命令](bridges/lupu/README.md)
 
 ## 走近看
 
@@ -51,7 +62,7 @@
 <sub>左：闵浦大桥 · 两层都走汽车　｜　右：闵浦二桥 · 列车从下层穿过</sub>
 </div>
 
-预览是 Blender 模型渲染，点图可放大。封面的江面氛围为 AI 生成，桥体来自南浦 Blender 模型。
+点图可看原尺寸。当前卢浦封面和这里的近景是 Blender 渲染。
 
 ## 重建与校验
 
