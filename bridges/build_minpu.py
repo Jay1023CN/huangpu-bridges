@@ -96,8 +96,8 @@ zD={'minpu':.63,'minpu2':.402,'minpu3':.385}[mode]
 spanH=span/2
 L=mainL/2
 def pier(c,x,y,z,w=.102,d=.17):
- piece(c,'Pier socket','Warm stone',(x,y,.079),(.29,.39,.056),.018)
- piece(c,'Pier shaft','Concrete fair face',(x,y,(z+.102)/2),(w,d,z-.102),.009)
+ piece(c,'Pier socket','Warm stone',(x,y,.028),(w+.068,d+.093,.076),.006)
+ piece(c,'Pier shaft','Concrete fair face',(x,y,(z+.0655)/2),(w,d,z-.0655),.006)
  piece(c,'Pier cap','Concrete fair face',(x,y,z-.012),(w*1.32,d*1.35,.04),.009)
 def sec_tube(c,n,matl,sections):
  k=len(sections[0]);v=[p for arr in sections for p in arr]
@@ -138,26 +138,19 @@ def deck(c,pts,w,n,is_main=False):
   off=s*w*.457
   ribbon(c,'Observation walkway','Warm stone',pts,.024,off,-.004,.005)
   ribbon(c,'Road edge stripe','Off white paint',pts,.003,s*w*.409,.0002,.0012)
-  ribbon(c,'Outer guard bar','Roadside galvanized',pts,.0055,s*w*.5,.018,.026)
-  ribbon(c,'Guard lower bar','Roadside galvanized',pts,.0044,s*w*.497,.009,.013)
+  ribbon(c,'Outer guard bar','Roadside galvanized',pts,.002,s*w*.5,.014,.016)
+  ribbon(c,'Guard lower bar','Roadside galvanized',pts,.002,s*w*.497,.009,.011)
   for j in range(2,len(pts)-2,max(2,round(.058/pitch))):
    q=Vector(pts[j])+vleft(pts,j)*(s*w*.499)
-   beam(c,'Guardrail uprights','Roadside galvanized',(q.x,q.y,q.z-.004),(q.x,q.y,q.z+.025),.0023,6)
+   beam(c,'Guardrail uprights','Roadside galvanized',(q.x,q.y,q.z-.004),(q.x,q.y,q.z+.016),.0011,6)
  for i,j in enumerate(range(4,len(pts)-3,max(3,round(.245/pitch))) if w!=.28 else []):
   s=1 if i%2 else -1
   v=vleft(pts,j)
   q=Vector(pts[j])+v*(s*w*.48);tip=q-v*s*.031
-  beam(c,'Light standard','Roadside galvanized',(q.x,q.y,q.z),(q.x,q.y,q.z+.086),.0036,8)
-  beam(c,'Lamp outreach','Roadside galvanized',(q.x,q.y,q.z+.085),(tip.x,tip.y,q.z+.084),.0032,7)
-  bv(c,'Lamp housing','Roadside galvanized',(tip.x,tip.y,q.z+.0845),(.016,.010,.005))
-  bv(c,'Amber lamp glass','Lamp warm glass',(tip.x,tip.y,q.z+.081),(.012,.007,.003))
-
- for i,j in enumerate(range(8,len(pts)-5,max(3,round(.32/pitch)))):
-  if i%3==1:continue
-  u=Vector(pts[j+1])-Vector(pts[j-1]);a=math.atan2(u.y,u.x)
-  q=Vector(pts[j])+vleft(pts,j)*(w*.25*(1 if i%2 else -1))
-  bv(c,'Traffic miniatures', ['Vehicle vermilion','Ivory concrete','Vehicle blue','Roadside galvanized'][i%4],(q.x,q.y,q.z+.007),(.049,.019,.013),a)
-  bv(c,'Vehicle windows','Glass charcoal',(q.x,q.y,q.z+.015),(.027,.015,.008),a)
+  beam(c,'Light standard','Roadside galvanized',(q.x,q.y,q.z),(q.x,q.y,q.z+.086),.00135,8)
+  beam(c,'Lamp outreach','Roadside galvanized',(q.x,q.y,q.z+.085),(tip.x,tip.y,q.z+.084),.00116,7)
+  bv(c,'Lamp housing','Roadside galvanized',(tip.x,tip.y,q.z+.0845),(.011,.005,.0025))
+  bv(c,'Amber lamp glass','Lamp warm glass',(tip.x,tip.y,q.z+.083),(.009,.004,.0019))
 
 dist=lambda x,y:math.sqrt(x*x+y*y)
 pts=[(x,0,z_at(x)) for x in [-L+2*L*i/360 for i in range(361)]]
@@ -228,17 +221,27 @@ if mode=='minpu3':
   # One quarter box at each bank and side: 4 adjacent 4.8 m bays + 5.6 m stairs, Fig. 2.
   for sg in [-1,1]:
    xx=sg*2.24;yy=sy*.222; zf=.062; zh=z_at(xx)+.043
-   piece(main,'MP3 lift group granite plinth','Quay chalk',(xx,yy,.064),(.288,.109,.027),.007)
+   piece(main,'MP3 lift group granite plinth','Quay chalk',(xx,yy,.04275),(.288,.109,.0695),.007)
    stairx=xx+.112
    piece(main,'MP3 enclosed stair tower','Folded blue-grey steel',(stairx,yy,(zh+zf+.019)/2),(.056,.094,zh-zf+.019),.002)
    for j in range(7):
     bv(main,'MP3 stair landing windows','Lift blue glass',(stairx,yy-sy*.048,zf+.043+j*.042),(.033,.004,.020))
-   for zz in (z_at(xx)-.036,zh):
-    bv(main,'MP3 lift gallery cap and gangway','Pylon concrete light',(xx+.015,(yy+sy*.135)*.5,zz),(.263,abs(yy-sy*.135)+.08,.0085))
+   # The lift roof ends outside the motor-traffic envelope. A lower open
+   # landing connects to the path instead of cantilevering over the curb lane.
+   bv(main,'MP3 lift gallery gangway','Pylon concrete light',(xx,sy*.2035,z_at(xx)-.036),(.277,.143,.0085))
+   bv(main,'MP3 lift gallery cap','Pylon concrete light',(xx,sy*.210,zh),(.280,.126,.0085))
+   for side in (-1,1):
+    bv(main,'Lift • roof upstand','Cold steel flange',(xx+side*.139,sy*.210,zh+.006),(.0015,.126,.004))
+    bv(main,'Lift • roof upstand','Cold steel flange',(xx,sy*(.210+side*.062),zh+.006),(.280,.0015,.004))
+   for j in range(4):
+    x=xx-.106+j*.048
+    bv(main,'Lift • service light','Facade glazing',(x,yy,zh+.005),(.028,.051,.0018))
+    for i in range(-3,4):
+     bv(main,'Lift • service louvre','MP zinc chord',(x,yy+i*.007,zh+.006),(.029,.0015,.00095))
  for x in [-2.7,-2.2,2.2,2.7]:
   pier(main,x,0,z_at(x)-.038,.079,.179)
  outline=[(.106*cos(pi*i/24),.128+.106*sin(pi*i/24)) for i in range(25)] + [(.106*cos(pi+pi*i/24),-.128+.106*sin(pi+pi*i/24)) for i in range(25)]
- sec_tube(main,'MP3 rounded rectangular foundation cap','Concrete fair face',[[(x,y,z) for x,y in outline] for z in (.028,.072)])
+ sec_tube(main,'MP3 rounded rectangular foundation cap','Concrete fair face',[[(x,y,z) for x,y in outline] for z in (-.012,.072)])
  # Figure 5: lower legs tilt outward, spread at the lower transverse beam, as the wider middle legs meet the centered shaft at z=.93.
  for sy in (-1,1):
   sections=[]
@@ -360,7 +363,7 @@ elif mode=='minpu2':
   ribbon(main,'Contact wire','M2 metal black',lower,.00042,yc,.0625,.063)
   for i in range(-210,211,15):
    x=i/100;z=z_at(x)
-   bv(main,'Wire dropper','Cold steel flange',(x,yc,z-.028),(.0005,.0005,.012))
+   bv(main,'Wire dropper','Cold steel flange',(x,yc,z-.023),(.0005,.0005,.020))
   for i in range(-217,218,2):
    x=i/100;z=z_at(x)-.096
    bv(main,'Tie','Concrete fair face',(x,yc,z+.00325),(.0026,.024,.001))
@@ -385,9 +388,25 @@ elif mode=='minpu2':
    for j in (-3,0,3):
     px=cx+j*.019
     bv(main,'05C02 六节 · 车门门缝','M2 metal black',(px,ddy+sy*.001,z+.016),(.0006,.0013,.020))
-  for j in (-1,1):
-   for sy in (-1,1):
-    beam(main,'05C02 六节 · 转向架车轮','M2 metal black',(cx+j*.058,yy+sy*.0064,z-.0007),(cx+j*.058,yy+sy*.0091,z-.0007),.0041,14)
+  for sign in (-1,1):
+   # Twin axles with integral flange and dark axle housings per bogie.
+   for dx in (-.011,.011):
+    x=cx+sign*.058+dx; h=z-.0007
+    beam(main,'05C02 • wheelset axle','Cold steel flange',(x,yy-.009,h),(x,yy+.009,h),.0011,8)
+    for side in (-1,1):
+     for ya,yb,r,ma in [(.0066,.008,.0041,'M2 metal black'),(.006,.0066,.0044,'Roadside galvanized'),(.008,.0096,.0018,'Cold steel flange')]:
+      beam(main,'05C02 • flanged wheels',ma,(x,yy+side*ya,h),(x,yy+side*yb,h),r,12)
+   # Rooftop coil inlets, vent gratings and edge drip rail.
+   for j in range(-6,7):
+    bv(main,'05C02 • recessed air intake','M2 metal black',(cx+sign*.052+j*.002,yy,z+.040),(.0010,.014,.00037))
+   bv(main,'05C02 • rain gutter','Cold steel flange',(cx,yy+sign*.012,z+.0325),(.175,.00073,.00092))
+   for j in (-1,0,1):
+    xx=cx+j*.057
+    bv(main,'05C02 • threshold','Roadside galvanized',(xx,yy+sign*.01369,z+.0042),(.015,.00080,.00093))
+    for dx in (-.0073,.0073):
+     bv(main,'05C02 • door seals','M2 metal black',(xx+dx,yy+sign*.01415,z+.016),(.00032,.00035,.023))
+   for dx in (-.083,.083):
+    bv(main,'05C02 • car ends','M2 metal black',(cx+dx,yy+sign*.01381,z+.018),(.0012,.00063,.025))
   if i in (1,3,4):
    for a,b in [((cx-.013,yy,z+.035),(cx-.007,yy,z+.046)),((cx-.007,yy,z+.046),(cx+.012,yy,z+.052)),((cx+.01,yy-.011,z+.052),(cx+.01,yy+.011,z+.052))]:
     beam(main,'05C02 六节 · 车顶受电弓','M2 metal black',a,b,.0011,7)
@@ -458,7 +477,7 @@ elif mode=='minpu':
     angle=pi*j/16
     ring.append((x+sign*.22*cos(angle),sign*(half-.15+.15*sin(angle))))
    ring.extend([(x-sign*.16,sign*.18),(x-sign*.12,sign*.12),(x-sign*.12,-sign*.12),(x-sign*.16,-sign*.18)])
-  sec_tube(main,'Waisted foundation cap','Concrete fair face',[[(a,b,z) for a,b in ring] for z in (.023,.093)])
+  sec_tube(main,'Waisted foundation cap','Concrete fair face',[[(a,b,z) for a,b in ring] for z in (-.012,.093)])
   for sg in [-1,1]:inscription('闵浦大桥',x+sg*.0513,1.77,sg,.045)
   for sy in (-1,1):
    levels=[(.093,sy*.32,.145,.090),(.52,sy*.31,.11,.085),(1.26,sy*.288,.089,.073),(2.193,sy*.273,.080,.07)]
@@ -481,6 +500,176 @@ elif mode=='minpu':
 
   for sy in [-1,1]:
    bv(main,'Portal bearing','MP bearing black',(sg*spanH,sy*.108,.469),(.065,.055,.009))
+# Architectural scale cues, not a surveyed traffic inventory.
+for k,h in [('Pearl','E0E0D9'),('Ocean','355673'),('Taxi','C49044'),('Slate','4A555F'),('Tyre','1E2226'),('Glass','23333D'),('Tail','B02214'),('Apron','566572'),('Ochre','F6AD41')]:
+ m[k]=mat(k,h,.21 if k in ('Glass','Ocean','Slate','Pearl') else .55,.23 if k in ('Ocean','Slate','Pearl') else 0)
+def traffic(w,n,level,seed):
+ rng=random.Random(seed)
+ for sg in [-1,1]:
+  x=-L+.11+rng.uniform(0,.2)
+  while x<L-.10:
+   lane=rng.randrange(n//2)
+   y=-sg*(.015+(lane+.5)*.04 if mode=='minpu3' else (.40*w*(lane+.5)/(n//2)))
+   def pt(u,v,h):
+    xx=x+sg*u*.01
+    return (xx,y+v*.01,z_at(xx)+level+h*.01)
+   def box(n,k,u,v,h,a,b,c):bv(main,n,k,pt(u,v,h),(a*.01,b*.01,c*.01))
+   paint=rng.choice(['Pearl','Ocean','Slate','Pearl','Taxi','Vehicle vermilion'])
+   truck=lane==n//2-1 and rng.random()<.42 and not level
+   def body(k,profile):
+    sec_tube(main,'Body • '+k,k,[[pt(u,v,h) for v,h in [(-a,z0),(a,z0),(b,z1),(-b,z1)]]for u,a,b,z0,z1 in profile])
+   body(paint,[(-2.31,.79,.81,.46,.79),(-2.07,.90,.91,.27,.98),(1.94,.91,.85,.28,.85),(2.29,.78,.74,.39,.69)])
+   body('Glass',[(-1.88,.86,.78,.94,1.01),(-1.12,.85,.71,.92,1.46),(.49,.86,.71,.88,1.48),(1.44,.86,.81,.86,.91)])
+   box('Metallic roof',paint,-.32,0,1.48,1.67,1.42,.075)
+   box('Plate','Ocean',-2.318,0,.58,.027,.46,.13)
+   for side in [-1,1]:
+    box('Taillights','Tail',-2.302,side*.59,.74,.085,.37,.143)
+    box('Front lenses','Pearl',2.26,side*.56,.58,.083,.34,.14)
+    box('B-pillar','Tyre',-.28,side*.826,1.084,.105,.064,.43)
+   if truck:
+    box('Cargo box','Pearl',-2.64,0,1.77,5.18,2.21,2.36)
+    for u in [-5.25,-.045]:
+     box('Cargo frame','Apron',u,0,1.74,.06,2.24,2.44)
+    for side in [-1,1]:
+     box('Cargo rail','Tail',-2.64,side*1.11,.84,5.08,.04,.112)
+   for u in ([1.52,-1.44,-3.89] if truck else [1.52,-1.44]):
+    beam(main,'Rolling stock','Tyre',pt(u,-.939,.357),pt(u,.939,.357),.00353,10)
+    beam(main,'Hubcaps','MP zinc chord',pt(u,-.949,.357),pt(u,.949,.357),.00204,8)
+   x+=rng.uniform(.197,.466)
+  edge=.1375 if mode=='minpu3' else .488*w
+  for j in range(-int(L*10),int(L*10)+1):
+   xx=j*.1; z=z_at(xx)+level
+   bv(main,'Reflective tabs','Ochre',(xx,sg*edge,z+.012),(.0016,.002,.0021))
+   bv(main,'Drain','Apron',(xx,sg*(edge-.006),z-.021),(.003,.003,.038))
+   bv(main,'Scupper lip','MP zinc chord',(xx,sg*edge,z-.038),(.004,.018,.003))
+  for k in range(-int(L/.7),int(L/.7)+1):
+   x=.70*k+.044
+   if abs(x)>L-.12:continue
+   for lane in range(n//2):
+    y=-sg*(.015+(lane+.5)*.04 if mode=='minpu3' else (.40*w*(lane+.5)/(n//2)))
+    z=z_at(x)+level+.00031
+    bv(main,'Arrow spine','Off white paint',(x,y,z),(.037,.002,.00024))
+    for s in [-1,1]:
+     between_box(main,'Arrow barb','Off white paint',(x+sg*.018,y,z),(x+sg*.005,y+s*.0056,z),.0026,.00026)
+ for sg in [-1,1]:
+  for dx in [.023,.026,.029]:
+   xx=sg*(L-dx)
+   bv(main,'Expansion comb','Road joint',(xx,0,z_at(xx)+level+.0003),(.00134,w*.875,.00043))
+traffic(roadw,lanes,0,112)
+if mode=='minpu':traffic(.28,6,-.09,135)
+if mode=='minpu2':
+ for side in [-1,1]:
+  for a,b in zip(panels,panels[1:]):
+   x=(a+b)/2;z=z_at(x)
+   for h in [-.011,-.087]:
+    xx=x if h>-.05 else a
+    bv(main,'Gusset • plate','MP zinc chord',(xx,.1021*side,z_at(xx)+h),(.024,.001,.012))
+    for dx in [-.008,-.004,.004,.008]:
+     for dz in [-.003,.003]:
+      bv(main,'Gusset • fastener','Apron',(xx+dx,.1027*side,z_at(xx)+h+dz),(.0008,.00065,.0008))
+  for height in [.012,.018]:
+   ribbon(main,'Maintenance rail','MP zinc chord',lower,.001,side*.052,height,height+.0007)
+  for x,_,z in lower[::2]:bv(main,'Maintenance posts','Apron',(x,side*.052,z+.009),(.001,.001,.019))
+if mode=='minpu3':
+ for sg in [-1,1]:
+  for side in [-1,1]:
+   xx=sg*2.24; y=side*.270
+   for j in range(16):
+    x=xx-.129+j*.012
+    bv(main,'Lift skin • vertical fins','Cold steel flange',(x,y,.237),(.00088,.002,.340))
+   for j in range(8):
+    h=.094+j*.042
+    bv(main,'Stair band • glazing','Facade glazing',(xx+.112,y,h),(.045,.002,.024))
+    for i in range(6):bv(main,'Stair band • brise soleil','MP zinc chord',(xx+.112,y+side*.002,h+i*.0039-.010),(.051,.003,.00078))
+if mode=='minpu':
+ for side in [-1,1]:
+  for y in [.183,.19]:
+   for h in [-.036,-.044]:
+    ribbon(main,'Underdeck pipe • rim','MP zinc chord',pts,.0013,side*y,h,h+.0014)
+  for x,_,z in pts[::3]:
+   bv(main,'Underdeck pipe • hanger','Apron',(x,side*.186,z-.033),(.002,.012,.024))
+   bv(main,'Underdeck pipe • shoe','MP zinc chord',(x,side*.186,z-.045),(.002,.015,.002))
+
+# The service fittings below are illustrative. Model geometry is not as-built survey data.
+if mode=='minpu3':
+ # Illustrative railing and recessed luminaires on the lower path.
+ for side in (-1,1):
+  for y,h,t in [(.13725,-.026,.00048),(.13725,-.023,.00048),(.10025,-.025,.00051),(.134,-.004,.0025),(.110,-.0034,.0028)]:
+   ribbon(main,'Passenger deck • runner','Cold steel flange',pts,t,side*y,h-.0005,h+.0005)
+  for idx,(x,y,z) in enumerate(pts[1:-1:2]):
+   for y1 in [.13725,.10025]:
+    bv(main,'Lower deck • post base','M3 metal black',(x,side*y1,z-.0301),(.0021,.0022,.0008))
+   if idx%2:continue
+   bv(main,'Passenger deck • transverse bearer','Cold steel flange',(x,side*.12,z-.0033),(.0014,.036,.0012))
+   if idx%4:continue
+   bv(main,'Passenger deck • lamp tray','M3 fence',(x,side*.122,z-.0042),(.0135,.0022,.00085))
+   bv(main,'Passenger deck • luminous panel','Lamp warm glass',(x,side*.122,z-.00470),(.0125,.00165,.00032))
+  # White cycle stencils on red pavement. Curvature of the longitudinal profile
+  # is sampled at each stroke so that markings follow the deck.
+  for j in (-4,-2,0,2,4):
+   cx=j*.5; cy=side*.114
+   def stroke(a,b):
+    def p(u,v):
+     x=cx+side*u/100
+     return (x,cy+side*v/100,z_at(x)-.03024)
+    between_box(main,'Cycle path • white stencil','NP white stripe',p(*a),p(*b),.00055,.000092)
+   for x in [-.55,.55]:
+    for i in range(16):
+     def circle(t):return x+.29*cos(pi*t/8),-.14+.29*sin(pi*t/8)
+     stroke(circle(i),circle(i+1))
+   for a,b in [((.55,-.14),(.34,.42)),((.34,.42),(.5,.42)),((-.55,-.14),(-.19,.25)),((-.19,.25),(.38,.25)),((.38,.25),(-.04,-.14)),((-.04,-.14),(-.55,-.14)),((-.04,-.14),(-.23,.4)),((-.35,.4),(-.14,.4))]:
+    stroke(a,b)
+  for sg in [-1,1]:
+   xx=sg*2.24;yy=side*.222
+   for i in range(4):
+    x=xx-.106+i*.048
+    # Steel door surrounds, headlight and glazing gaskets at street and walkway.
+    for z,face in [(.078,side),(z_at(xx)-.031,-side)]:
+     xf=yy+face*.0473
+     for dx in [-.013,.013]:
+      bv(main,'Lift • reveal','M3 fence',(x+dx,xf,z+.012),(.002,.0027,.024))
+     bv(main,'Lift • lintel','M3 fence',(x,xf,z+.024),(.028,.0027,.0022))
+     bv(main,'Lift • indicator','Lamp warm glass',(x,xf+face*.0014,z+.024),(.004,.00033,.00065))
+     for dx in [-.0062,.0062]:
+      bv(main,'Lift • sliding panels','Roadside galvanized',(x+dx,xf,z+.012),(.0117,.001,.023))
+      bv(main,'Lift • vision panel','Facade glazing',(x+dx,xf+face*.00061,z+.014),(.005,.00075,.011))
+if mode=='minpu':
+ # Longitudinal inspection gallery, edge stiffeners and staggered runoff outlets.
+ for side in (-1,1):
+  for y0 in (.143,.153):
+   ribbon(main,'Lower walkway • toe angle','Cold steel flange',lowerpts,.0012,side*y0,-.019,-.016)
+   ribbon(main,'Maintenance railing','Roadside galvanized',lowerpts,.0010,side*y0,-.007,-.006)
+  ribbon(main,'Lower walkway • grating','MP gray web',lowerpts,.011,side*.148,-.019,-.018)
+  for i,(x,_,z) in enumerate(lowerpts):
+   bv(main,'Service • posts','Roadside galvanized',(x,side*.153,z-.012),(.0009,.0009,.012))
+   if i%2==0:
+    between_box(main,'Walkway • knee','Cold steel flange',(x,side*.135,z-.028),(x,side*.153,z-.019),.0015,.0013)
+  for j,(x,y) in enumerate(zip(stations,stations[1:])):
+   # Long ribs follow the lateral cantilevers rather than a box approximation.
+   z=upper_z(x)
+   for offset in (-.0046,.0046):
+    between_box(main,'Tapered cantilever • flange','Cold steel flange',(x,side*.135,z-.045+offset),(x,side*.2075,z-.014+offset),.012,.0010)
+   if j%4==1:
+    for p,q in [((.214,-.016),(.214,-.038)),((.214,-.038),(.147,-.059)),((.147,-.059),(.147,-.075))]:
+     beam(main,'Rainwater • elbowed collector','MP gray web',(x+.022,side*p[0],z+p[1]),(x+.022,side*q[0],z+q[1]),.00155,9)
+  # Ladder up the inspection face of each foundation.
+  for sg in (-1,1):
+   x=sg*spanH;h=.434 if sg>0 else .407
+   for off in (-.0036,.0036):
+    beam(main,'Foundation • steel ladder','Roadside galvanized',(x+off,side*(h+.003),.017),(x+off,side*(h+.003),.104),.00042,7)
+    beam(main,'Foundation • ladder return','Roadside galvanized',(x+off,side*(h+.003),.104),(x+off,side*(h-.005),.094),.00042,7)
+   for j in range(23):
+    z=.027+j*.003
+    beam(main,'Foundation • climbing rung','Roadside galvanized',(x-.0036,side*(h+.003),z),(x+.0036,side*(h+.003),z),.00031,6)
+   for k in range(-11,12):
+    if k==0:continue
+    ang=k*pi/27
+    pos=(x+.22*sin(ang),side*(h-.15+.15*cos(ang)),.099)
+    bv(main,'Cap perimeter • post','Cold steel flange',pos,(.0012,.0012,.012))
+    if k not in (-11,1):
+     for dz in (.0001,.0054):
+      beam(main,'Cap perimeter • rail','Roadside galvanized',(before[0],before[1],before[2]+dz),(pos[0],pos[1],pos[2]+dz),.00055,6)
+    before=pos
 for (c,n,ma),(v,f) in batch.items():mesh(c,n,ma,v,f)
 count={'minpu':176,'minpu2':56,'minpu3':84}[mode]
 assert len(bpy.data.objects['Coated stays'].data.vertices)==20*count
@@ -516,32 +705,56 @@ if '--preview-only' not in sys.argv:
     space.region_3d.view_rotation=Vector((940,1100,-490)).to_track_quat('-Z','Y')
     space.region_3d.view_perspective='ORTHO'
     space.shading.color_type='MATERIAL';space.overlay.show_overlays=False
- bpy.ops.wm.save_as_mainfile(filepath=str((out/(mode+'.blend')).resolve()),compress=True)
- bpy.ops.export_scene.gltf(filepath=str((out/(mode+'.glb')).resolve()),export_format='GLB',export_apply=True,export_cameras=False,export_lights=False,export_animations=False)
+ bpy.ops.export_scene.gltf(filepath=str((out/(mode+'.glb')).resolve()),export_format='GLB',export_apply=True,export_cameras=False,export_lights=False,export_animations=False,export_normals=mode=='minpu2')
+# Surface relief and patination are native Blender shaders. The bridge-only GLB
+# intentionally exports baseline PBR first; the editable scene has physical wear.
+def weather(ma,h1,h2,scale,depth,anis=(1.,1.,1.),seams=False):
+ nt=m[ma].node_tree; N=nt.nodes.new;L=nt.links.new
+ p=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED')
+ def node(kind,x,y):
+  q=N('ShaderNode'+kind);q.location=(x,y);return q
+ def color(h):return tuple(sr(int(h[i:i+2],16)/255) for i in (0,2,4))+(1,)
+ g=node('TexCoord',-1650,320)
+ uv=node('VectorMath',-1420,360);uv.operation='MULTIPLY';uv.inputs[1].default_value=anis;L(g.outputs['Object'],uv.inputs[0])
+ nz=node('TexNoise',-1220,340);nz.inputs['Scale'].default_value=scale;nz.inputs['Detail'].default_value=5.4;nz.inputs['Roughness'].default_value=.63;L(uv.outputs[0],nz.inputs[0])
+ ramp=node('ValToRGB',-941,350);L(nz.outputs[0],ramp.inputs[0]);a,b=ramp.color_ramp.elements;a.position=.23;a.color=color(h1);b.position=.75;b.color=color(h2)
+ micro=node('TexNoise',-1220,-30);micro.inputs['Scale'].default_value=scale*15;micro.inputs['Detail'].default_value=3;L(g.outputs['Object'],micro.inputs[0])
+ bump=node('Bump',-321,-120);bump.inputs['Distance'].default_value=depth*100;bump.inputs['Strength'].default_value=.30;L(micro.outputs[0],bump.inputs['Height']);L(bump.outputs[0],p.inputs['Normal'])
+ tint=ramp.outputs[0]
+ if seams:
+  sep=node('SeparateXYZ',-1090,740);L(g.outputs['Object'],sep.inputs[0])
+  mod=node('Math',-910,730);mod.operation='FLOORED_MODULO';mod.inputs[1].default_value=.041;L(sep.outputs['Z'],mod.inputs[0])
+  drip=node('MapRange',-710,680);drip.inputs[1].default_value=.00036;drip.inputs[2].default_value=.004;drip.inputs[3].default_value=.64;drip.inputs[4].default_value=1;L(mod.outputs[0],drip.inputs[0])
+  mix=node('MixRGB',-471,440);mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1;L(tint,mix.inputs[1]);L(drip.outputs[0],mix.inputs[2]);tint=mix.outputs[0]
+ L(tint,p.inputs[0])
+ bump.label='Fine surface texture';ramp.label='Base color variation'
+for mx in ['Ivory concrete','Pylon concrete light','MP3 stone','Concrete fair face','Road asphalt','Warm stone','Cold steel flange','MP gray web','MP zinc chord','Folded blue-grey steel','MP3 glass','MP3 guard red','MP3 walk','MP3 cycle','M2 train paint','Glass']:
+ if mx not in m or not m[mx].users:continue
+ a,b,scale,depth,an,lines=('ABA596','EFEDE7',46,.000085,(1.3,1.3,.14),True)
+ if mx=='Road asphalt':a,b,scale,depth,an,lines=('242629','747171',124,.00012,(.4,1.,1.),False)
+ if mx in ['Cold steel flange','MP gray web','MP zinc chord','Folded blue-grey steel']:a,b,scale,depth,an,lines=('576870','A9BBC2',86,.000045,(1,1,.45),False)
+ if mx in ['MP3 guard red','MP3 walk','MP3 cycle','M2 train paint','MP3 glass','Glass']:
+  a,b={'MP3 guard red':('A43121','DA5842'),'MP3 walk':('385F48','799476'),'MP3 cycle':('843A33','B95A4F'),'M2 train paint':('CED3D4','EEEDE4'),'MP3 glass':('234450','658393'),'Glass':('1A2130','334361')}[mx];depth=.000017;lines=False
+ weather(mx,a,b,scale,depth,an,lines)
+for k in ['MP3 glass','Glass','M2 glazing','Lift blue glass','Facade glazing']:
+ if k in m:
+  p=next(o for o in m[k].node_tree.nodes if o.type=='BSDF_PRINCIPLED')
+  p.inputs['Roughness'].default_value=.106;p.inputs['Metallic'].default_value=.36;p.inputs['Coat Weight'].default_value=.68
+sc.world=bpy.data.worlds.new('Soft daylight');sc.world.use_nodes=True
+sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.69,.81,1.,1)
+sc.render.engine='CYCLES';sc.cycles.samples=32;sc.cycles.max_bounces=3;sc.cycles.use_denoising=False
+sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast'
+sc.render.resolution_x=2160;sc.render.resolution_y=1260;sc.render.resolution_percentage=100
+sc.render.image_settings.file_format='JPEG';sc.render.image_settings.quality=97
+def camera(label,at,target,lens):
+ bpy.ops.object.camera_add(location=at);cam=bpy.context.object;cam.name=label;cam.data.lens=lens;cam.data.clip_end=18000
+ cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler()
+ return cam
+cameras={'minpu':[((140,-1100,68),(-58,0,108),32),((-167,-187,26),(-315,0,58),53)],'minpu2':[((-193,-407,46),(-7,0,72),43),((110,-90,40),(26,0,36),51)],'minpu3':[((-435,-366,112),(-20,0,64),49),((-289,-63,57),(-218,-6,32),39)]}[mode]
+sc.camera=camera('Bridge • wide',*cameras[0]);camera('Bridge • structure',*cameras[1])
+bpy.ops.object.light_add(type='SUN',location=(0,0,310));sun=bpy.context.object
+sun.data.energy=4.4;sun.data.angle=.057;sun.rotation_euler=(1.04,-.53,-.28);sun.data.color=(1.,.75,.55)
+bpy.ops.wm.save_as_mainfile(filepath=str((out/(mode+'.blend')).resolve()),compress=True)
 if '--preview' in sys.argv:
- sc.world=bpy.data.worlds.new('Skylight');sc.world.use_nodes=True
- bg=sc.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.67,.79,1,1);bg.inputs[1].default_value=.76
- sc.render.engine='CYCLES';sc.cycles.samples=16;sc.cycles.max_bounces=0;sc.cycles.use_denoising=False
- sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast'
- sc.render.resolution_x=1350;sc.render.resolution_y=720;sc.render.resolution_percentage=100
- sc.render.image_settings.file_format='JPEG';sc.render.image_settings.quality=93
- matfloor=mat('Slate','214154',.63)
- bpy.ops.mesh.primitive_plane_add(size=24000,location=(0,0,3.0))
- bpy.context.object.data.materials.append(matfloor)
- bpy.ops.object.light_add(type='SUN',location=(0,0,100));sun=bpy.context.object;sun.data.energy=4.3;sun.data.angle=.095
- sun.rotation_euler=(.67,-.58,-.42);sun.data.color=(1,.81,.63)
- # A studio fill for image previews only, not written to the model.
- for ma in bpy.data.materials:
-  if not ma.use_nodes:continue
-  p=next((n for n in ma.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None)
-  if p is not None and p.inputs['Emission Strength'].default_value==0:
-   c=p.inputs['Base Color'].default_value
-   p.inputs['Emission Color'].default_value=(c[0]*.78,c[1]*.90,c[2],1);p.inputs['Emission Strength'].default_value=.49
- sc.world.cycles.sampling_method='NONE'
- bpy.ops.object.camera_add();cam=bpy.context.object;sc.camera=cam;cam.data.type='ORTHO';cam.data.clip_end=16000
- def frame(n,at,aim,scale):
-  cam.location=at;cam.rotation_euler=(Vector(aim)-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.ortho_scale=scale
-  sc.render.filepath=str((out/(mode+n+'.jpg')).resolve());bpy.ops.render.render(write_still=True)
- frame('',(-940,-1100,490),(0,0,{'minpu':84,'minpu2':61,'minpu3':57}[mode]),mainL*91)
- target={'minpu':(-340,0,55),'minpu2':(23,0,33),'minpu3':(-223,0,32)}[mode]
- frame('-detail',Vector(target)+Vector((-103,-193,35 if mode!='minpu2' else 7)),target,148 if mode!='minpu3' else 116)
+ for i,cam in enumerate([sc.camera,bpy.data.objects['Bridge • structure']]):
+  sc.camera=cam;sc.render.filepath=str((out/(mode+['','-detail'][i]+'.jpg')).resolve());bpy.ops.render.render(write_still=True)

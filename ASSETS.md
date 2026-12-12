@@ -11,3 +11,5 @@
 南浦新版图版的天光来自同一 CC0 天空，岸线参考 OpenStreetMap（ODbL）。[南浦的模型与图版来源](bridges/nanpu/README.md)区分公开工作文件和本地城市场景。
 
 徐浦的 CC0 天光和 OSM 场景参考见[单桥说明](bridges/xupu/README.md)。
+
+闵浦系列涉及的天光、铺装、岸树和地理参考见[闵浦大桥说明](bridges/minpu/README.md)。公开工程不含本地滨江场景。
