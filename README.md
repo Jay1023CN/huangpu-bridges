@@ -28,7 +28,7 @@
 | **03 闵浦大桥** | 同为双层桥，两层都走汽车。侧看是连续的 N 形钢桁架，底下还能找到横梁和加劲肋。 | [BLEND](bridges/minpu/minpu.blend) · [GLB](bridges/minpu/minpu.glb) · [全景](bridges/minpu/preview.jpg) · [双层钢桁](bridges/minpu/detail.jpg) · [说明](bridges/minpu/README.md) |
 | **04 徐浦大桥** | 从 A 形塔沿斜拉索往下看，可以找到索接入桥面的锚套。 | [BLEND](bridges/xupu/xupu.blend) · [GLB](bridges/xupu/xupu.glb) · [全景](bridges/xupu/preview.jpg) · [过桥视角](bridges/xupu/detail.jpg) · [塔间题字](bridges/xupu/portal.jpg) · [说明](bridges/xupu/README.md) |
 | **05 卢浦大桥** | 两片拱肋向内倾斜，吊杆从拱上挂住桥面。拱顶的步道和平台也单独建了。 | [BLEND](bridges/lupu/lupu.blend) · [GLB](bridges/lupu/lupu.glb) · [江面全景](bridges/lupu/preview.jpg) · [拱肋近景](bridges/lupu/detail.jpg) |
-| **06 南浦大桥** | 浦西匝道一边转弯一边爬升，接上两座 H 形塔之间的主桥。 | [BLEND](bridges/nanpu/nanpu.blend) · [GLB](bridges/nanpu/nanpu.glb) · [江面全景](bridges/nanpu/preview.jpg) · [题字与索面](bridges/nanpu/detail.jpg) · [工程说明](bridges/nanpu/README.md) |
+| **06 南浦大桥** | 浦西匝道一边转弯一边爬升，接上两座 H 形塔之间的主桥。 | [BLEND](bridges/nanpu/nanpu.blend) · [GLB](bridges/nanpu/nanpu.glb) · [全景](bridges/nanpu/preview.jpg) · [题字与索面](bridges/nanpu/detail.jpg) · [浦西盘旋引桥](bridges/nanpu/spiral.jpg) · [说明](bridges/nanpu/README.md) |
 | **07 杨浦大桥** | 菱形塔脚向上合拢；再往上能看到独立的塔冠、塔侧检修细节和成扇展开的斜拉索。 | [BLEND](bridges/yangpu/yangpu.blend) · [GLB](bridges/yangpu/yangpu.glb) · [全景](bridges/yangpu/hero.jpg) · [桥名与锚具](bridges/yangpu/detail.jpg) · [说明](bridges/yangpu/README.md) |
 
 **怎么选格式？** 想在 Blender 里编辑网格和材质，下载 **BLEND**。想导进自己的场景，选 **GLB**；它不含摄影棚灯光或展示底座。

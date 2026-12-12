@@ -8,6 +8,10 @@
 
 ![从浦西侧望向桥塔，横梁上的南浦大桥四字及双排索面](detail.jpg)
 
+![浦西桥头：盘旋引桥与公交站场](spiral.jpg)
+
+俯看浦西桥头，盘旋匝道环绕陆家浜路旁的公交站场，外侧连接内环高架及地面道路。匝道标高、车道分流细节和周边建筑按视觉参考重建。
+
 ## 选用哪个文件
 
 | 文件 | 用途 |
@@ -27,6 +31,6 @@ blender -b -t 2 --python-exit-code 1 -P build.py -- ./out
 
 ## 画面与模型的区别
 
-两张图均为 Blender Cycles 渲染。实景版使用单独的城市环境，江岸及周边轮廓参考 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)（ODbL）；建筑高度、天际线、绿化、船舶与小型构件为艺术重建。天空及环境光来自 [Poly Haven · Wasteland Clouds (Pure Sky)](https://polyhaven.com/a/wasteland_clouds_puresky)（Sergej Majboroda、Jarod Guest，CC0）。塔名为 Noto Sans CJK SC 转成的立体字，不是原题字拓印。
+三张图均为 Blender Cycles 渲染。实景版使用单独的城市环境，江岸及周边轮廓参考 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)（ODbL）；建筑高度、天际线、绿化、船舶与小型构件为艺术重建。天空及环境光来自 [Poly Haven · Wasteland Clouds (Pure Sky)](https://polyhaven.com/a/wasteland_clouds_puresky)（Sergej Majboroda、Jarod Guest，CC0）。塔名为 Noto Sans CJK SC 转成的立体字，不是原题字拓印。
 
 公开版保留主桥，采用程序生成的盘旋引桥和简化岸线，使用 Blender 自带的物理天空，不需要外部贴图。它适合编辑和搭建场景，不会直接复现本页城市背景。
