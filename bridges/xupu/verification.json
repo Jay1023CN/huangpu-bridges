@@ -5,14 +5,14 @@
     "01  主桥 · Main span",
     "02  西岸接线 · West approach",
     "03  东岸接线 · East approach",
-    "04  可独立底座 · River plinth",
-    "05  摄影棚 · Studio"
+    "04  滨江与城市 · Waterfront",
+    "05  日光与机位 · Daylight"
   ],
-  "cameras": 3,
-  "blend_materials": 34,
+  "cameras": 4,
+  "blend_materials": 84,
   "external_image_files": [],
   "external_fonts": [],
   "glb_reimported": true,
-  "glb_mesh_objects": 148,
-  "glb_triangles": 122316
+  "glb_mesh_objects": 220,
+  "glb_triangles": 293580
 }

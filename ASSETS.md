@@ -9,3 +9,5 @@
 卢浦和杨浦滨江渲染的天光与地面分别来自 [Wasteland Clouds (Pure Sky)](https://polyhaven.com/a/wasteland_clouds_puresky) 与 [Concrete Pavement 02](https://polyhaven.com/a/concrete_pavement_02)（CC0）；地理参考 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。原始天光纹理及地理数据均未分发。
 
 南浦新版图版的天光来自同一 CC0 天空，岸线参考 OpenStreetMap（ODbL）。[南浦的模型与图版来源](bridges/nanpu/README.md)区分公开工作文件和本地城市场景。
+
+徐浦的 CC0 天光和 OSM 场景参考见[单桥说明](bridges/xupu/README.md)。

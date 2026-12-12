@@ -1,6 +1,6 @@
 {
-  "bridge_meshes": 148,
-  "triangles": 122316,
+  "bridge_meshes": 220,
+  "triangles": 293580,
   "nonmanifold_edges": 0,
   "degenerate_faces": 0,
   "unassigned": 0,
