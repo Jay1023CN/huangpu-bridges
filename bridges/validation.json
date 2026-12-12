@@ -26,23 +26,23 @@
       "reference_scale": "1 m/unit"
     },
     "minpu2": {
-      "bytes": 5765492,
-      "sha256": "32343475f029460fc3a8620c40789b7fd0c9e43d12a8bea4c670b303b4114898",
-      "nodes": 68,
-      "meshes": 67,
-      "primitives": 67,
-      "materials": 22,
+      "bytes": 8130924,
+      "sha256": "48b3fd331ccd2558b937b2446a5b79d52283fc1c008c26ad36e2fce6baa364e5",
+      "nodes": 101,
+      "meshes": 100,
+      "primitives": 100,
+      "materials": 29,
       "extensions_required": [],
-      "objects": 67,
-      "triangles_including_instances": 139064,
+      "objects": 100,
+      "triangles_including_instances": 189568,
       "blender_xyz_bounds": [
         [
-          -232.825,
+          -225.425,
           -20.4,
           -2.2
         ],
         [
-          232.825,
+          225.425,
           20.4,
           154.7
         ]

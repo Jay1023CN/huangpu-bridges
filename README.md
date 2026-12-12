@@ -24,7 +24,7 @@
 | 上游 → 下游 | 值得放大的地方 | 打开模型 |
 | :--- | :--- | :--- |
 | **01 闵浦三桥** · 昆阳路越江大桥 | 索落在桥面中央，两侧可以看慢行道、护栏和电梯。 | [BLEND](bridges/minpu3/minpu3.blend) · [GLB](bridges/minpu3/minpu3.glb) · [预览](bridges/minpu3/detail.jpg) |
-| **02 闵浦二桥** | 上层走汽车，下层走地铁。放大钢桁架，可以看到轨道和六节 5 号线列车。 | [BLEND](bridges/minpu2/minpu2.blend) · [GLB](bridges/minpu2/minpu2.glb) · [预览](bridges/minpu2/detail.jpg) |
+| **02 闵浦二桥** | 上层走汽车，下层走地铁。放大钢桁架，可以看到轨道和六节 5 号线列车。 | [BLEND](bridges/minpu2/minpu2.blend) · [GLB](bridges/minpu2/minpu2.glb) · [全景](bridges/minpu2/preview.jpg) · [下层列车](bridges/minpu2/detail.jpg) · [说明](bridges/minpu2/README.md) |
 | **03 闵浦大桥** | 同为双层桥，两层都走汽车。侧看是连续的 N 形钢桁架，底下还能找到横梁和加劲肋。 | [BLEND](bridges/minpu/minpu.blend) · [GLB](bridges/minpu/minpu.glb) · [全景](bridges/minpu/preview.jpg) · [双层钢桁](bridges/minpu/detail.jpg) · [说明](bridges/minpu/README.md) |
 | **04 徐浦大桥** | 从 A 形塔沿斜拉索往下看，可以找到索接入桥面的锚套。 | [BLEND](bridges/xupu/xupu.blend) · [GLB](bridges/xupu/xupu.glb) · [全景](bridges/xupu/preview.jpg) · [过桥视角](bridges/xupu/detail.jpg) · [塔间题字](bridges/xupu/portal.jpg) · [说明](bridges/xupu/README.md) |
 | **05 卢浦大桥** | 两片拱肋向内倾斜，吊杆从拱上挂住桥面。拱顶的步道和平台也单独建了。 | [BLEND](bridges/lupu/lupu.blend) · [GLB](bridges/lupu/lupu.glb) · [江面全景](bridges/lupu/preview.jpg) · [拱肋近景](bridges/lupu/detail.jpg) |
