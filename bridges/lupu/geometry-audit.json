@@ -1,0 +1,14 @@
+{
+  "bridge_meshes": 120,
+  "triangles": 145300,
+  "nonmanifold_edges": 0,
+  "degenerate_faces": 0,
+  "unassigned": 0,
+  "inverted_components": 0,
+  "scale": "1:100",
+  "span_m": 550,
+  "main_length_m": 750,
+  "lanes": 6,
+  "double_hanger_members": 112,
+  "wind_braces": 27
+}

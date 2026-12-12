@@ -1,0 +1,173 @@
+{
+  "blender": "4.3.2",
+  "bridges": {
+    "minpu3": {
+      "bytes": 7425172,
+      "sha256": "c894057002294576bc5d9abab37a377e9b8fdbb047d97a5beda8835fde0558b7",
+      "nodes": 73,
+      "meshes": 72,
+      "primitives": 72,
+      "materials": 26,
+      "extensions_required": [],
+      "objects": 72,
+      "triangles_including_instances": 176264,
+      "blender_xyz_bounds": [
+        [
+          -284.5,
+          -27.65,
+          2.8
+        ],
+        [
+          284.5,
+          27.65,
+          143.1
+        ]
+      ],
+      "reference_scale": "1 m/unit"
+    },
+    "minpu2": {
+      "bytes": 5765492,
+      "sha256": "32343475f029460fc3a8620c40789b7fd0c9e43d12a8bea4c670b303b4114898",
+      "nodes": 68,
+      "meshes": 67,
+      "primitives": 67,
+      "materials": 22,
+      "extensions_required": [],
+      "objects": 67,
+      "triangles_including_instances": 139064,
+      "blender_xyz_bounds": [
+        [
+          -232.825,
+          -20.4,
+          -2.2
+        ],
+        [
+          232.825,
+          20.4,
+          154.7
+        ]
+      ],
+      "reference_scale": "1 m/unit"
+    },
+    "minpu": {
+      "bytes": 9714928,
+      "sha256": "17af4e6002a05b3b0a64ed919e766628e07089c1bf63b1cb466ce489db74bb54",
+      "nodes": 82,
+      "meshes": 81,
+      "primitives": 81,
+      "materials": 19,
+      "extensions_required": [],
+      "objects": 81,
+      "triangles_including_instances": 228304,
+      "blender_xyz_bounds": [
+        [
+          -620.5,
+          -43.4,
+          2.3
+        ],
+        [
+          620.5,
+          43.4,
+          219.7
+        ]
+      ],
+      "reference_scale": "1 m/unit"
+    },
+    "xupu": {
+      "bytes": 1122504,
+      "sha256": "dd668d018cde13b24af78b794dfd7f0be45e0f32c4f90231c1dbb15215ed429e",
+      "nodes": 148,
+      "meshes": 148,
+      "primitives": 148,
+      "materials": 18,
+      "extensions_required": [],
+      "objects": 148,
+      "triangles_including_instances": 122316,
+      "blender_xyz_bounds": [
+        [
+          -6.275,
+          -0.51,
+          -0.004
+        ],
+        [
+          6.275,
+          0.51,
+          2.232
+        ]
+      ],
+      "reference_scale": "1:100"
+    },
+    "lupu": {
+      "bytes": 1630272,
+      "sha256": "d05dd7fd5ab5d9be115312ddf4f93a8ae9d0da5fb4fb86c8f02479a56bc5a2a3",
+      "nodes": 120,
+      "meshes": 120,
+      "primitives": 120,
+      "materials": 20,
+      "extensions_required": [],
+      "objects": 120,
+      "triangles_including_instances": 145300,
+      "blender_xyz_bounds": [
+        [
+          -4.745,
+          -0.3715,
+          -0.0555
+        ],
+        [
+          4.745,
+          0.363,
+          1.1509
+        ]
+      ],
+      "reference_scale": "1:100"
+    },
+    "nanpu": {
+      "bytes": 3770148,
+      "sha256": "50bec3926d467da667a87733bdeb8b45a0764a29749ef7bd1013e57a15bac9c3",
+      "nodes": 74,
+      "meshes": 74,
+      "primitives": 74,
+      "materials": 14,
+      "extensions_required": [],
+      "objects": 74,
+      "triangles_including_instances": 80936,
+      "blender_xyz_bounds": [
+        [
+          -8.6668,
+          -4.0723,
+          -0.0088
+        ],
+        [
+          6.7569,
+          1.6473,
+          2.8625
+        ]
+      ],
+      "reference_scale": "1:100"
+    },
+    "yangpu": {
+      "bytes": 8146440,
+      "sha256": "7085963e88c9393d66d7df24dfcdbf8d5428cba18bed3ac3242b836414bd6535",
+      "nodes": 63,
+      "meshes": 63,
+      "primitives": 63,
+      "materials": 23,
+      "extensions_required": [],
+      "objects": 63,
+      "triangles_including_instances": 173856,
+      "blender_xyz_bounds": [
+        [
+          -587.5,
+          -23.475,
+          0.0
+        ],
+        [
+          587.5,
+          23.475,
+          220.43
+        ]
+      ],
+      "reference_scale": "1 m/unit"
+    }
+  }
+}

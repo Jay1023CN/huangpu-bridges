@@ -1,0 +1,10 @@
+{
+  "name": "闵浦三桥",
+  "length_m": 540.0,
+  "width_m": 28.0,
+  "upper_lanes": 6,
+  "stays": 84,
+  "triangles": 176264,
+  "open_edges": 0,
+  "degenerate_faces": 0
+}

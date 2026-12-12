@@ -1,0 +1,10 @@
+{
+  "name": "闵浦大桥",
+  "length_m": 1212.0,
+  "width_m": 43.6,
+  "upper_lanes": 8,
+  "stays": 176,
+  "triangles": 228304,
+  "open_edges": 0,
+  "degenerate_faces": 0
+}

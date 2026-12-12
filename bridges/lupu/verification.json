@@ -1,0 +1,18 @@
+{
+  "blender_version": "4.3.2",
+  "blend_reopened": true,
+  "scene_collections": [
+    "01  主桥 · Main span",
+    "02  西岸接线 · West approach",
+    "03  东岸接线 · East approach",
+    "04  可独立底座 · River plinth",
+    "05  摄影棚 · Studio"
+  ],
+  "cameras": 3,
+  "blend_materials": 34,
+  "external_image_files": [],
+  "external_fonts": [],
+  "glb_reimported": true,
+  "glb_mesh_objects": 120,
+  "glb_triangles": 145300
+}

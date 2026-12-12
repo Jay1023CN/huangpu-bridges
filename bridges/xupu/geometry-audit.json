@@ -1,0 +1,14 @@
+{
+  "bridge_meshes": 148,
+  "triangles": 122316,
+  "nonmanifold_edges": 0,
+  "degenerate_faces": 0,
+  "unassigned": 0,
+  "inverted_components": 0,
+  "scale": "1:100",
+  "span_m": 590,
+  "main_length_m": 1074,
+  "lanes": 8,
+  "stays": 240,
+  "sleeves": 240
+}

@@ -1,0 +1,10 @@
+{
+  "name": "闵浦二桥",
+  "length_m": 436.65,
+  "width_m": 18.0,
+  "upper_lanes": 4,
+  "stays": 56,
+  "triangles": 139064,
+  "open_edges": 0,
+  "degenerate_faces": 0
+}
