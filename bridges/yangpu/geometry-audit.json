@@ -1,0 +1,14 @@
+{
+  "bridge_meshes": 97,
+  "triangles": 248712,
+  "nonmanifold_edges": 0,
+  "degenerate_faces": 0,
+  "unassigned": 0,
+  "inverted_components": 0,
+  "span_m": 602,
+  "main_length_m": 1172,
+  "lanes": 6,
+  "scale": "1:1",
+  "stays": 256,
+  "paths": []
+}

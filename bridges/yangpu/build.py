@@ -1,5 +1,5 @@
 """Yangpu Bridge · independent, metre-scale visualization. Blender 4.3+
-blender -b --factory-startup -P build.py -- OUTPUT_DIRECTORY [--render]
+blender -b --factory-startup -P build.py -- OUTPUT_DIRECTORY
 Optional YANGPU_FONT: path to a CJK font for the outlined bridge name.
 No imagery, survey files, private paths or external meshes required.
 
@@ -9,6 +9,7 @@ https://www.cnssce.org/52/201102/1160.html — spans, stays, girders.
 https://www.tunnelling.cn/PLibrary/PLibraryTechnicalDetail.aspx?Tech=7082
 — 30.35 m, tower levels, maintenance collar.
 """
+import random
 import bpy, bmesh, math, sys, os, json
 from pathlib import Path
 from mathutils import Vector
@@ -34,15 +35,22 @@ def material(key, rgb, rough=.5, metal=.08):
     p.inputs['Roughness'].default_value=rough
     mats[key]=m
 for p in [
-    ('oxide','BA4634',.55),('facet','9F372D',.58),('lip','D36448',.49),
+    ('oxide','BC4332',.62,0),('facet','9F372D',.58),('lip','D36448',.49),
     ('garnet','7D2D27',.54),('fender','454E52',.59),('base','9A9387',.76,0),
     ('bearing','3D454C',.63),('beam','943D32',.5,.24),('gable','B65B42',.57),
-    ('stay','E8E4D3',.39,.17),('zinc','B9C2BE',.37,.51),
-    ('brushed','78868A',.47,.53),('seal','30373B',.68),('lane','454B51',.86,0),
+    ('stay','BCC1BA',.39,.17),('zinc','B9C2BE',.37,.51),
+    ('brushed','78868A',.47,.53),('seal','30373B',.68),('lane','565551',.86,0),
     ('stripe','F1EFDB',.61),('rim','C4C0B4',.71),('lamp','FFDFAB',.25),
     ('beacon','FF4420',.23),('gold','FFE4A0',.36,.28),('glass','324852',.31,.35),
     ('warm white','EBE8DC'), ('lagoon','325D70'),('sienna','B05E3A'),('onyx','292F32')]:
     material(*p)
+for item in [('stainless','D1CED0',.29,.65),('cool silver','ACB2B8',.35,.47),
+             ('tail light','AB160F',.23),('form seam','883526',.64),
+             ('streak','514F4B',.91,0),('wheel','898682',.3,.65),
+             ('sealant','2E3033',.87,0),('reflector','F7A845',.28),
+             ('concrete joint','726F6A',.74,0), ('soaked granite','605E58',.69,0)]:
+    material(*item)
+rng=random.Random(202612)
 batches=defaultdict(lambda:[[],[]])
 def solid(group,mat,verts,faces):
     v,f=batches[group,mat]; k=len(v)
@@ -103,14 +111,47 @@ for s in sides:
         rod('Lighting','zinc',(x,y,z+9.65),(x,s*10.64,z+10.28),.065)
         box('Light heads','brushed',x,s*10.38,z+10.29,.43,1.02,.19)
         box('Light heads','lamp',x,s*10.38,z+10.19,.34,.86,.065)
-    # Selected light traffic, entirely procedural, no packaged textures.
-    for ix,x in enumerate(range(-545,546,61)):
-        x+=s*12; y=s*(2.61+3.81*((ix*7+s)%3));z=deck(x)
-        box('Traffic',('warm white','lagoon','sienna','onyx')[ix%4],x,y,z+.62,4.52,1.81,.73)
-        box('Cabins','glass',x-s*.18,y,z+1.19,2.65,1.61,.52)
-        box('Roofs','rim',x-s*.22,y,z+1.48,2.27,1.55,.07)
-        for i in sides:
-            for j in sides:rod('Tyres','seal',(x+i*1.47,y+j*.68,z+.33),(x+i*1.47,y+j*.94,z+.33),.33,n=10)
+    # Slightly worn tracks, recessed expansion seals and street furniture.
+    for line in (2.61,6.42,10.23):
+        for off in (-.73,.73):strip('Wheel track','streak',s*(line+off),.46,.0004,.001)
+    for x in range(-576,577,36):
+        y=s*13.11; z=deck(x)
+        rod('Streetlight spigot','brushed',(x,y,z+.15),(x,y,z+1.20),.204,.157)
+        box('Streetlight flange','zinc',x,y,z+.20,.51,.49,.1)
+        box('Delineators','brushed',x,s*12.76,z+.86,.057,.21,.26)
+        box('Delineators','reflector',x,s*12.76,z+.89,.061,.16,.135)
+    for x in range(-585,586,9):
+        z=deck(x)
+        box('Parapet joints','concrete joint',x,s*12.76,z+.39,.036,.327,.692)
+        box('Post foot','zinc',x,s*15.03,z+.247,.238,.207,.108)
+    for x in (-545,-445,-301,301,445,545):
+        for delta in (-.21,.21):
+            strip('Road joint','brushed',s*6.54,12.07,.015,.022,x+delta-.05,x+delta+.05,1)
+        strip('Road joint','sealant',s*6.54,12.07,.014,.017,x-.16,x+.16,1)
+    # Individual four-door silhouettes with swept glass, pillars, bumpers, rear lights and rims.
+    for i in range(37):
+        x=-560+31*i+rng.uniform(-11,11); y=-s*(2.61+3.81*rng.randrange(3)+rng.uniform(-.13,.13));z=deck(x)
+        paint=rng.choice(['cool silver','warm white','warm white','lagoon','sienna','onyx','onyx'])
+        L=rng.uniform(.92,1.09); H=rng.choice([1.,1.,1.1])
+        def car(shell,coat,sections):
+            rings=[]
+            for h,start,end,w,c in sections:
+                rings.append([(x+s*a*L,y+s*b,z+h*H) for a,b in [(start+c,-w),(end-c,-w),(end,-w+c),(end,w-c),(end-c,w),(start+c,w),(start,w-c),(start,-w+c)]])
+            loft(shell,coat,rings)
+        car('Body',paint,[(.18,-2.18,2.12,.825,.17),(.42,-2.31,2.29,.91,.19),(.81,-2.23,2.20,.89,.21),(.91,-2.12,1.54,.865,.18)])
+        car('Glazing','glass',[(.90,-1.92,1.47,.85,.12),(1.40,-1.22,.64,.724,.18)])
+        car('Roof',paint,[(1.39,-1.24,.66,.746,.18),(1.464,-1.07,.53,.67,.19)])
+        for j in sides:
+            for k in sides:
+                X=x+j*1.436*L
+                rod('Tyres','sealant',(X,y+k*.69,z+.33),(X,y+k*.93,z+.33),.329,n=12)
+                rod('Alloys','wheel',(X,y+k*.912,z+.33),(X,y+k*.943,z+.33),.208,n=10)
+            rod('Window mullions','seal',(x-s*.24,y+j*.853,z+.9*H),(x-s*.28,y+j*.73,z+1.42*H),.05,n=5)
+            box('Front lamps','stripe',x+2.205*s*L,y+j*.60,z+.69*H,.14,.38,.125)
+            box('Stop lamps','tail light',x-2.245*s*L,y+j*.63,z+.692*H,.144,.39,.171)
+            box('Mirrors',paint,x+s*.963*L,y+j*.934,z+1.032*H,.204,.255,.143)
+        box('Air intake','sealant',x+2.269*s*L,y,z+.464*H,.085,.986,.18)
+        box('Rear plate','lagoon',x-2.289*s*L,y,z+.49*H,.052,.44,.14)
 for i in range(-130,131):
     x=i*4.5; z=deck(x)
     box('Crossbeam web','beam',x,0,z-1.35,.12,22.62,1.94)
@@ -130,7 +171,23 @@ for x in (-584,-544,-445,445,544,588):
 for side in sides:
     x=301*side
     bevel('Footings','base',x,[(0,0,25,44,2.6),(7,0,25,44,2.6),(9,0,22,41,1.75)])
+    # Flood-stained footing, fender strips, and tower lift lines. No rigid tower-to-deck support.
+    for z0,z1,width,finish in ((.03,2.19,25.12,'soaked granite'),(2.19,2.37,25.15,'concrete joint'),(6.68,7.,25.18,'rim')):
+        bevel('Caisson courses',finish,x,[(z0,0,width,width+19,2.61),(z1,0,width,width+19,2.61)])
     for sy in sides:
+        for ux in range(-8,9,4):
+            box('Fender plates','brushed',x+ux,sy*22.15,3.84,1.73,.34,4.76)
+            box('Fender blocks','sealant',x+ux,sy*22.42,3.84,1.18,.39,4.44)
+        for ux in range(-16,17,4):
+            box('Fender blocks','sealant',x+sy*12.74,ux,3.8,.52,1.32,4.38)
+        for z in range(145,208,4):
+            bevel('Lift lines','form seam',x,[(z,0,8.42,7.72,.62),(z+.034,0,8.42,7.72,.62)])
+        for h in (.28,.86):
+            rod('Gallery rail','zinc',(x-4.0,sy*6.492,122.39+h),(x+4.,sy*6.492,122.39+h),.048)
+            rod('Gallery rail','zinc',(x+sy*4.431,-6.52,122.39+h),(x+sy*4.431,6.52,122.39+h),.048)
+        for ix in range(-4,5):
+            rod('Gallery uprights','brushed',(x+ix,sy*6.492,122.32),(x+ix,sy*6.492,123.27),.039)
+            rod('Gallery uprights','brushed',(x+sy*4.431,ix*1.614,122.32),(x+sy*4.431,ix*1.614,123.27),.039)
         bevel('Diamond legs','oxide',x,[(9,sy*12.9,10.8,8,1.05),(45,sy*20,9.4,6.95,.84),
               (56,sy*19.88,9.15,6.33,.82),(121,sy*3.15,8.4,6.30,.71)])
     bevel('Saddle','facet',x,[(44.8,0,9.25,40,.45),(51.65,0,9.25,40,.45)])
@@ -155,6 +212,9 @@ for side in sides:
                 b=Vector((x+dx*4.17,sy*2.68,126+80*u))
                 direction=(b-a).normalized()
                 box('Shoe','brushed',j,sy*14.23,deck(j)+.30,1.28,.88,.30)
+                for sx in sides:
+                    for dy in sides:
+                        rod('Baseplate bolts','stainless',(j+sx*.482,sy*14.23+dy*.311,deck(j)+.429),(j+sx*.482,sy*14.23+dy*.311,deck(j)+.528),.056,n=6)
                 rod('Stays','stay',a,b,.105+.027*u,n=10)
                 for pos,v in ((a,direction),(b,-direction)):
                     rod('Anchor sleeves','brushed',pos,pos+v*1.90,.27,.185)
@@ -173,6 +233,9 @@ for (g,k),(vs,fs) in batches.items():
         groups[g]=bpy.data.collections.new(g)
         sc.collection.children.link(groups[g])
     groups[g].objects.link(obj)
+    if g in ('Stays','Lighting','Anchor sleeves','Anchor seals','Anchor rings','Tyres','Alloys','Streetlight spigot'):
+        for p in mesh.polygons:
+            p.use_smooth=len(p.vertices)==4
     if g in ['Diamond legs','Upper shaft','Crown','Saddle','Footings','Piers','Traffic','Cabins']:
         mod=obj.modifiers.new('Round edges','BEVEL');mod.width=.085 if g not in ['Traffic','Cabins','Roofs'] else .065
         mod.segments=3
@@ -196,7 +259,16 @@ if font_path.is_file():
                 bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.0002)
                 bmesh.ops.dissolve_degenerate(bm,edges=list(bm.edges),dist=.0001)
                 bmesh.ops.triangulate(bm,faces=list(bm.faces))
-                bmesh.ops.delete(bm,geom=[p for p in bm.faces if p.calc_area()<1e-5],context='FACES')
+                # A glyph's collinear cap vertices may create sliver triangles.
+                # Flip the shared diagonal rather than dropping a face, which opens the mesh.
+                for _ in range(64):
+                    sliver=next((p for p in bm.faces if p.calc_area()<1e-6), None)
+                    if sliver is None:break
+                    e=max(sliver.edges,key=lambda edge:edge.calc_length())
+                    bmesh.ops.rotate_edges(bm,edges=[e],use_ccw=False)
+                assert all(p.calc_area()>1e-9 for p in bm.faces),ch
+                assert all(e.is_manifold for e in bm.edges),ch
+                bm.normal_update()
                 bm.to_mesh(ob.data);bm.free()
     bpy.data.fonts.remove(font,do_unlink=True)
 else:
@@ -208,38 +280,23 @@ sc['Stay_count']=256
 sc['Notes']='Display reconstruction. Anchor stations, crown profile, traffic and lettering stylized; deck ends symmetrized for the sand table.'
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.export_scene.gltf(filepath=str(out/'yangpu.glb'),export_format='GLB',export_apply=True,export_texcoords=False,export_yup=True)
-bpy.ops.wm.save_as_mainfile(filepath=str(out/'yangpu.blend'),compress=True)
-if '--render' in args:
-    sc.world=bpy.data.worlds.new('Studio')
-    sc.world.use_nodes=True
-    bg=sc.world.node_tree.nodes.get('Background')
-    bg.inputs[0].default_value=(.57,.68,.80,1);bg.inputs[1].default_value=.93
-    tree=sc.world.node_tree
-    lp=tree.nodes.new('ShaderNodeLightPath')
-    blend=tree.nodes.new('ShaderNodeMixRGB')
-    blend.inputs[1].default_value=(.60,.73,.89,1)
-    blend.inputs[2].default_value=(.034,.061,.092,1)
-    tree.links.new(lp.outputs['Is Camera Ray'],blend.inputs[0])
-    tree.links.new(blend.outputs[0],bg.inputs[0])
-    sc.render.engine='CYCLES'
-    sc.cycles.samples=32;sc.cycles.use_denoising=False
-    sc.render.resolution_percentage=100
-    sc.render.resolution_x=1680;sc.render.resolution_y=840
-    sc.render.image_settings.file_format='JPEG';sc.render.image_settings.quality=95
-    sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast'
-    bpy.ops.object.light_add(type='SUN')
-    sun=bpy.context.object;sun.data.energy=4;sun.data.angle=.08;sun.data.color=(1,.82,.62)
-    sun.rotation_euler=(.67,-.62,.22)
-    bpy.ops.object.camera_add()
-    cam=sc.camera=bpy.context.object
-    cam.data.clip_end=5000
-    cam.data.type='ORTHO'
-    def render(key,xyz,at,width):
-        cam.location=xyz
-        cam.rotation_euler=(Vector(at)-Vector(xyz)).to_track_quat('-Z','Y').to_euler()
-        cam.data.ortho_scale=width
-        sc.render.filepath=str(out/(key+'.jpg'))
-        bpy.ops.render.render(write_still=True)
-    render('hero',(-1150,-795,275),(0,0,118),865)
-    render('detail',(-430,-192,138),(-301,0,134),398)
 
+# Cycles procedural finishes applied after export; GLB has the plain PBR equivalents.
+def grain(key,scale,relief,stretch=(1,1,1),factor=.27):
+    m=mats[key];t=m.node_tree;n=t.nodes;l=t.links;p=n.get('Principled BSDF')
+    c=n.new('ShaderNodeTexCoord'); c.location=(-1120,0)
+    a=n.new('ShaderNodeVectorMath');a.operation='MULTIPLY';a.inputs[1].default_value=stretch
+    a.location=(-920,0);l.new(c.outputs['Object'],a.inputs[0])
+    tex=n.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=scale
+    tex.inputs['Detail'].default_value=6;tex.inputs['Roughness'].default_value=.62
+    tex.location=(-715,0);l.new(a.outputs[0],tex.inputs[0])
+    r=n.new('ShaderNodeValToRGB');r.location=(-475,30)
+    for j,el in enumerate(r.color_ramp.elements):
+        el.position=.26+.48*j;el.color=tuple(i*(1+factor*(2*j-1)) for i in m.diffuse_color[:3])+(1,)
+    l.new(tex.outputs[0],r.inputs[0]);l.new(r.outputs[0],p.inputs['Base Color'])
+    b=n.new('ShaderNodeBump');b.location=(-413,-302);b.inputs['Strength'].default_value=.29;b.inputs['Distance'].default_value=relief
+    l.new(tex.outputs[0],b.inputs['Height']);l.new(b.outputs[0],p.inputs['Normal'])
+for k in ('oxide','lip','facet','gable','beam','form seam'):grain(k,.91,.003,(1,1,.17),.22)
+for k in ('base','rim','soaked granite'):grain(k,1.10,.008,(1,1,.35),.41)
+for k in ('streak','lane'):grain(k,2.87,.003,(.17,1,1),.35)
+bpy.ops.wm.save_as_mainfile(filepath=str(out/'yangpu.blend'),compress=True)

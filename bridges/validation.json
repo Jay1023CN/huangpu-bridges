@@ -146,15 +146,15 @@
       "reference_scale": "1:100"
     },
     "yangpu": {
-      "bytes": 8146440,
-      "sha256": "7085963e88c9393d66d7df24dfcdbf8d5428cba18bed3ac3242b836414bd6535",
-      "nodes": 63,
-      "meshes": 63,
-      "primitives": 63,
-      "materials": 23,
+      "bytes": 10466632,
+      "sha256": "9f6d956a5f7a2e21d8c69dc460219d7bcbf8c9e41c6321a1d09c0e30b0e517ba",
+      "nodes": 97,
+      "meshes": 97,
+      "primitives": 97,
+      "materials": 33,
       "extensions_required": [],
-      "objects": 63,
-      "triangles_including_instances": 173856,
+      "objects": 97,
+      "triangles_including_instances": 248712,
       "blender_xyz_bounds": [
         [
           -587.5,
