@@ -122,25 +122,25 @@
       "reference_scale": "1:100"
     },
     "nanpu": {
-      "bytes": 3770148,
-      "sha256": "50bec3926d467da667a87733bdeb8b45a0764a29749ef7bd1013e57a15bac9c3",
-      "nodes": 74,
-      "meshes": 74,
-      "primitives": 74,
-      "materials": 14,
+      "bytes": 2269800,
+      "sha256": "58d409de19d50eee43508f87928100d3a58855c7684f38d667b74b6ef8703386",
+      "nodes": 76,
+      "meshes": 76,
+      "primitives": 76,
+      "materials": 23,
       "extensions_required": [],
-      "objects": 74,
-      "triangles_including_instances": 80936,
+      "objects": 76,
+      "triangles_including_instances": 219208,
       "blender_xyz_bounds": [
         [
-          -8.6668,
-          -4.0723,
-          -0.0088
+          -5.5985,
+          -0.297,
+          -0.0015
         ],
         [
-          6.7569,
-          1.6473,
-          2.8625
+          8.6302,
+          2.6085,
+          1.52
         ]
       ],
       "reference_scale": "1:100"

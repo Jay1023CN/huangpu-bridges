@@ -7,3 +7,5 @@
 - 不含全线沙盘、参考照片、OSM 底图、Hi3D 导出或第三方贴图。本授权不覆盖第三方权利、原桥设计文件或商标。
 
 卢浦实景截图的天光与地面分别来自 [Wasteland Clouds (Pure Sky)](https://polyhaven.com/a/wasteland_clouds_puresky) 与 [Concrete Pavement 02](https://polyhaven.com/a/concrete_pavement_02)（CC0）；地理参考 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。原始天光纹理及地理数据均未分发。
+
+南浦新版图版的天光来自同一 CC0 天空，岸线参考 OpenStreetMap（ODbL）。[南浦的模型与图版来源](bridges/nanpu/README.md)区分公开工作文件和本地城市场景。

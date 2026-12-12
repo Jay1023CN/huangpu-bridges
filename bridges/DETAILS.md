@@ -1,9 +1,10 @@
-# 六座桥 · 建模说明
+# 七座桥 · 建模说明
 
 每座桥可单独编辑或重新导出。桥体使用真实结构作为参考；构件截面、引桥末端和日常车辆不是竣工记录。
 
 | 桥名 | 这轮细化的结构 | 核对资料 |
 | --- | --- | --- |
+| 南浦大桥 | 423 m 主跨；双 H 形塔、180 根斜拉索和盘旋引桥 | [桥体与图版说明](nanpu/README.md) |
 | 卢浦大桥 | 550 m 主跨；内倾双拱、横撑、双吊杆和拱顶步道 | [同济《桥梁技术》资料](https://ptmc.tongji.edu.cn/yyljsen/article/pdf/200706003) |
 | 徐浦大桥 | 590 m 主跨；A 形塔、斜拉索、锚套和桥面细部 | [既有桥结构监测论文](https://csdqyfh.ijournals.cn/csdqyfh/article/html/250527) |
 | 杨浦大桥 | 602 m 主跨；主塔和 12 m 塔冠分开，补塔脚合拢段、塔侧检修结构和索锚 | [设计单位项目页](https://www.sucdri.com/case/casedetails-160.html) · [桥塔检测资料](https://www.tunnelling.cn/PLibrary/PLibraryTechnicalDetail.aspx?Tech=7082) |
@@ -13,9 +14,11 @@
 
 ## 用 Blender 4.3.2 重建
 
-从仓库根目录运行：
+从仓库根目录运行。南浦同目录的 `main-source.blend` 是构建输入：
 
 ```sh
+blender -b --factory-startup --python-exit-code 1 \
+  -P bridges/nanpu/build.py -- build/nanpu
 for bridge in lupu xupu; do
   blender -b --factory-startup --python-exit-code 1 \
     -P "bridges/$bridge/build.py" -- "build/$bridge" --export-only
