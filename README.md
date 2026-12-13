@@ -8,27 +8,89 @@
 
 从昆阳路的慢行道沿江往下走：经过两座双层桥，穿过徐浦的 A 形塔，看卢浦的双拱和南浦的盘旋引桥，最后到杨浦的红色菱形塔。
 
-**[下载入门素材包](downloads/huangpu-starter-kit.zip)**　·　[七桥相册](#七桥相册)　·　[全部模型](#下载模型)　·　[English](README.en.md)
+**[下载 v0.2.0](https://github.com/Jay1023CN/huangpu-bridges/releases/latest)**　·　[七桥相册](#七桥相册)　·　[全部模型](#下载模型)　·　[English](README.en.md)
 
 </div>
 
 ## 七桥相册
 
-[![沿黄浦江自上游到下游的七座桥，每座均为三维渲染](media/seven-bridges-photo-gallery.jpg)](media/seven-bridges-photo-gallery.jpg)
+按黄浦江上游到下游排列。点桥名直接跳到那一座。
 
-| 上游 → 下游 | 画面里看什么 | 原尺寸 |
-| :--- | :--- | :--- |
-| **01 闵浦三桥** · 昆阳路越江大桥 | 中央索面与两侧慢行道 | [全景](bridges/minpu3/preview.jpg) · [近景](bridges/minpu3/detail.jpg) |
-| **02 闵浦二桥** · 西渡 | 上层公路、下层 5 号线轨道 | [全景](bridges/minpu2/preview.jpg) · [近景](bridges/minpu2/detail.jpg) |
-| **03 闵浦大桥** · 吴泾 | 两层公路与焊接钢桁架 | [全景](bridges/minpu/preview.jpg) · [近景](bridges/minpu/detail.jpg) |
-| **04 徐浦大桥** · 三林与华泾 | A 形塔和斜拉索锚套 | [全景](bridges/xupu/preview.jpg) · [近景](bridges/xupu/detail.jpg) · [塔间题字](bridges/xupu/portal.jpg) |
-| **05 卢浦大桥** · 世博滨江 | 内倾双拱，江上货船与两岸 | [全景](bridges/lupu/preview.jpg) · [近景](bridges/lupu/waterline.jpg) |
-| **06 南浦大桥** · 浦西与浦东 | 双 H 形塔与浦西盘旋引桥 | [全景](bridges/nanpu/preview.jpg) · [近景](bridges/nanpu/detail.jpg) · [浦西盘旋引桥](bridges/nanpu/spiral.jpg) |
-| **07 杨浦大桥** · 杨浦滨江 | 菱形塔、扇形斜拉索与永安栈房 | [全景](bridges/yangpu/hero.jpg) · [近景](bridges/yangpu/detail.jpg) |
+[闵浦三桥](#闵浦三桥) · [闵浦二桥](#闵浦二桥) · [闵浦大桥](#闵浦大桥) · [徐浦大桥](#徐浦大桥) · [卢浦大桥](#卢浦大桥) · [南浦大桥](#南浦大桥) · [杨浦大桥](#杨浦大桥)
 
-**先看三处细节：** [南浦怎么盘旋接入城市](bridges/nanpu/spiral.jpg) · [闵浦二桥下层的地铁](bridges/minpu2/detail.jpg) · [徐浦 A 形塔的桥名](bridges/xupu/portal.jpg)
+[打开七桥总图](media/seven-bridges-photo-gallery.jpg) · [整套下载（Release）](https://github.com/Jay1023CN/huangpu-bridges/releases/latest)
 
-这些图是 Blender 三维重建。航行船舶、车辆、绿化和远景建筑为情景重建，不代表实地当时状态。
+### 闵浦三桥
+
+[![闵浦三桥：中央索面和桥下慢行道](media/readme/bridges/minpu3.jpg)](bridges/minpu3/preview.jpg)
+
+一座塔立在江心，两侧索面向桥面铺开。走到下层，红色骑行道和绿色步道把距离拉到了行人的视角。
+
+[全景原图](bridges/minpu3/preview.jpg) · [桥下慢行道](bridges/minpu3/detail.jpg)
+
+[BLEND](bridges/minpu3/minpu3.blend) · [GLB](bridges/minpu3/minpu3.glb) · [建模说明](bridges/minpu3/)
+
+### 闵浦二桥
+
+[![闵浦二桥：双层桥面和下层 5 号线](media/readme/bridges/minpu2.jpg)](bridges/minpu2/preview.jpg)
+
+上面走车、下面跑地铁。近景从下层看列车穿过桁架，比全景更容易看清两层的关系。
+
+[全景原图](bridges/minpu2/preview.jpg) · [下层 5 号线](bridges/minpu2/detail.jpg)
+
+[BLEND](bridges/minpu2/minpu2.blend) · [GLB](bridges/minpu2/minpu2.glb) · [建模说明](bridges/minpu2/)
+
+### 闵浦大桥
+
+[![闵浦大桥：双层公路和两层之间的钢桁架](media/readme/bridges/minpu.jpg)](bridges/minpu/preview.jpg)
+
+两层都走公路。吴泾的冷却塔出现在全景里，近景可以看到桥面之间的桁架斜杆。
+
+[全景原图](bridges/minpu/preview.jpg) · [两层之间的钢桁架](bridges/minpu/detail.jpg)
+
+[BLEND](bridges/minpu/minpu.blend) · [GLB](bridges/minpu/minpu.glb) · [建模说明](bridges/minpu/)
+
+### 徐浦大桥
+
+[![徐浦大桥：A 形桥塔和桥塔横梁题字](media/readme/bridges/xupu.jpg)](bridges/xupu/preview.jpg)
+
+A 形塔的两腿从桥面抬起，近景能看清横梁上的「徐浦大桥」题字。
+
+[全景原图](bridges/xupu/preview.jpg) · [桥塔横梁题字](bridges/xupu/portal.jpg) · [沿桥近景](bridges/xupu/detail.jpg)
+
+[BLEND](bridges/xupu/xupu.blend) · [GLB](bridges/xupu/xupu.glb) · [建模说明](bridges/xupu/)
+
+### 卢浦大桥
+
+[![卢浦大桥：内倾钢拱和货船与吃水线](media/readme/bridges/lupu.jpg)](bridges/lupu/preview.jpg)
+
+两片钢拱向内相倾。贴近江面的镜头带出桥下货船的船艏、舱盖和吃水线。
+
+[全景原图](bridges/lupu/preview.jpg) · [货船与吃水线](bridges/lupu/waterline.jpg) · [独立散货船](bridges/lupu/freighter/)
+
+[BLEND](bridges/lupu/lupu.blend) · [GLB](bridges/lupu/lupu.glb) · [建模说明](bridges/lupu/)
+
+### 南浦大桥
+
+[![南浦大桥：双 H 形塔和浦西盘旋匝道](media/readme/bridges/nanpu.jpg)](bridges/nanpu/preview.jpg)
+
+主桥是双 H 形塔。转到浦西俯拍，看引桥怎样在有限的街区里盘旋抬升，最后接上主桥。
+
+[全景原图](bridges/nanpu/preview.jpg) · [浦西盘旋匝道](bridges/nanpu/spiral.jpg) · [桥名近景](bridges/nanpu/detail.jpg)
+
+[BLEND](bridges/nanpu/nanpu.blend) · [GLB](bridges/nanpu/nanpu.glb) · [建模说明](bridges/nanpu/)
+
+### 杨浦大桥
+
+[![杨浦大桥：红色菱形桥塔和扇形斜拉索](media/readme/bridges/yangpu.jpg)](bridges/yangpu/hero.jpg)
+
+红色菱形塔是识别点。近景顺着索列看，可以读到它和桥面之间的连接。
+
+[全景原图](bridges/yangpu/hero.jpg) · [扇形斜拉索](bridges/yangpu/detail.jpg)
+
+[BLEND](bridges/yangpu/yangpu.blend) · [GLB](bridges/yangpu/yangpu.glb) · [建模说明](bridges/yangpu/)
+
+以上均为 Blender 三维渲染；车辆、船只、绿化与远景为场景重建。
 
 ## 下载模型
 
