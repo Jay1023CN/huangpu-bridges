@@ -10,7 +10,7 @@ Browse from upstream to downstream.
 
 [Minpu III](#minpu-iii) · [Minpu II](#minpu-ii) · [Minpu](#minpu) · [Xupu](#xupu) · [Lupu](#lupu) · [Nanpu](#nanpu) · [Yangpu](#yangpu)
 
-[View the full atlas](media/seven-bridges-photo-gallery.jpg) · [Get the release](https://github.com/Jay1023CN/huangpu-bridges/releases/latest)
+[View the full atlas](media/seven-bridges-photo-gallery.jpg) · [Download the continuous sandtable](https://github.com/Jay1023CN/huangpu-bridges/releases/tag/v0.3.0) · [Get the standalone bridge pack](https://github.com/Jay1023CN/huangpu-bridges/releases/tag/v0.2.0)
 
 ### Minpu III
 
@@ -86,7 +86,7 @@ The [bulk carrier](bridges/lupu/freighter/) is available separately. The starter
 
 **Import scale:** Nanpu, Lupu, and Xupu are modeled at 1:100. Scale each complete imported hierarchy by 100 once if using a full-size, metre-based scene. The Minpu bridges, Yangpu, and the ship are already in metres. Assets were reopened in Blender 4.3.2; see the [re-import checks](bridges/validation.json).
 
-The previews are Blender reconstructions, not photographs or engineering drawings. They depict a modeled setting; the full geographic scene and source map data are not included.
+The previews are Blender reconstructions, not photographs or engineering drawings. They depict a modeled setting; the [continuous river sandtable](https://github.com/Jay1023CN/huangpu-bridges/releases/tag/v0.3.0) is available separately. Original map datasets are not bundled.
 
 Original assets and renders: **Jay, CC BY 4.0**. Build scripts: **MIT**. See [scope, attribution and references](ASSETS.md).
 

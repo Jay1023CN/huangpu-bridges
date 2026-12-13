@@ -8,7 +8,7 @@
 
 从昆阳路的慢行道沿江往下走：经过两座双层桥，穿过徐浦的 A 形塔，看卢浦的双拱和南浦的盘旋引桥，最后到杨浦的红色菱形塔。
 
-**[下载 v0.2.0](https://github.com/Jay1023CN/huangpu-bridges/releases/latest)**　·　[七桥相册](#七桥相册)　·　[全部模型](#下载模型)　·　[English](README.en.md)
+**[下载全线沙盘 v0.3.0](https://github.com/Jay1023CN/huangpu-bridges/releases/tag/v0.3.0)**　·　[独立桥模 v0.2.0](https://github.com/Jay1023CN/huangpu-bridges/releases/tag/v0.2.0)　·　[七桥相册](#七桥相册)　·　[全部模型](#下载模型)　·　[English](README.en.md)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 [闵浦三桥](#闵浦三桥) · [闵浦二桥](#闵浦二桥) · [闵浦大桥](#闵浦大桥) · [徐浦大桥](#徐浦大桥) · [卢浦大桥](#卢浦大桥) · [南浦大桥](#南浦大桥) · [杨浦大桥](#杨浦大桥)
 
-[打开七桥总图](media/seven-bridges-photo-gallery.jpg) · [整套下载（Release）](https://github.com/Jay1023CN/huangpu-bridges/releases/latest)
+[打开七桥总图](media/seven-bridges-photo-gallery.jpg) · [整套下载（Release）](https://github.com/Jay1023CN/huangpu-bridges/releases/tag/v0.2.0)
 
 ### 闵浦三桥
 
@@ -94,11 +94,13 @@ A 形塔的两腿从桥面抬起，近景能看清横梁上的「徐浦大桥」
 
 ## 下载模型
 
+[宣传与建模素材包](https://github.com/Jay1023CN/huangpu-bridges/releases/download/v0.3.0/huangpu-bridges-media-kit.zip)：海报、封面、南浦早期渲染和自制建模输入。
+
 第一次用？[下载南浦大桥＋货船 ZIP](downloads/huangpu-starter-kit.zip)，内含两个模型的 BLEND、GLB 和预览图。[三步导入](docs/QUICKSTART.md)说明比例和署名。
 
 卢浦场景里的[黄浦江散货船](bridges/lupu/freighter/)也提供独立模型。
 
-**BLEND** 用于编辑 Blender 场景；**GLB** 用于把单桥带进自己的场景。公开文件不含完整黄浦江沙盘或原始地理数据。
+**BLEND** 用于编辑 Blender 场景；**GLB** 用于把单桥带进自己的场景。[完整黄浦江沙盘](https://github.com/Jay1023CN/huangpu-bridges/releases/tag/v0.3.0) 另作为发布附件提供，不含原始地理数据包。
 
 | 桥名 | 可编辑工程 | 单桥资产 |
 | :--- | :--- | :--- |
@@ -128,7 +130,7 @@ sha256sum -c SHA256SUMS
 
 代码采用 [MIT](LICENSE)。原创模型和渲染采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，请署名 **Jay**；地理参考和 CC0 材质列在[素材与许可](ASSETS.md)和各桥目录。
 
-**English:** Seven Shanghai bridge reconstructions ordered upstream to downstream. Each has its own render, editable Blender scene, and GLB. Check scales before mixing the assets. The complete river atlas is not included.
+**English:** Seven Shanghai bridge reconstructions ordered upstream to downstream. Each has its own render, editable Blender scene, and GLB. Check scales before mixing the assets. The [continuous river sandtable](https://github.com/Jay1023CN/huangpu-bridges/releases/tag/v0.3.0) is available as a separate release asset.
 
 <div align="center"><sub>HUANGPU BRIDGES　/　SHANGHAI　/　JAY</sub></div>
 
