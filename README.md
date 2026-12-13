@@ -1,14 +1,14 @@
 <div align="center">
 
-[![卢浦大桥实景重建：钢拱、货船、江面波纹与两岸](bridges/lupu/preview.jpg)](bridges/lupu/preview.jpg)
+[![把黄浦江搬上桌：南浦盘旋匝道、卢浦散货船、闵浦二桥下层轨道](media/readme/huangpu-cover.jpg)](#七桥相册)
 
 # 把黄浦江搬上桌
 
-**七座桥 · 七个江上视角**
+**上海七座跨江桥梁 · 可编辑 Blender 工程与 GLB 模型**
 
 从昆阳路的慢行道沿江往下走：经过两座双层桥，穿过徐浦的 A 形塔，看卢浦的双拱和南浦的盘旋引桥，最后到杨浦的红色菱形塔。
 
-**[七桥相册](#七桥相册)**　·　**[下载模型](#下载模型)**　·　[重建与校验](#重建与校验)　·　[许可与引用](#许可与引用)
+**[下载入门素材包](downloads/huangpu-starter-kit.zip)**　·　[七桥相册](#七桥相册)　·　[全部模型](#下载模型)　·　[English](README.en.md)
 
 </div>
 
@@ -31,6 +31,8 @@
 这些图是 Blender 三维重建。航行船舶、车辆、绿化和远景建筑为情景重建，不代表实地当时状态。
 
 ## 下载模型
+
+第一次用？[下载南浦大桥＋货船 ZIP](downloads/huangpu-starter-kit.zip)，内含两个模型的 BLEND、GLB 和预览图。[三步导入](docs/QUICKSTART.md)说明比例和署名。
 
 卢浦场景里的[黄浦江散货船](bridges/lupu/freighter/)也提供独立模型。
 
@@ -67,3 +69,5 @@ sha256sum -c SHA256SUMS
 **English:** Seven Shanghai bridge reconstructions ordered upstream to downstream. Each has its own render, editable Blender scene, and GLB. Check scales before mixing the assets. The complete river atlas is not included.
 
 <div align="center"><sub>HUANGPU BRIDGES　/　SHANGHAI　/　JAY</sub></div>
+
+如果这些模型帮你省了时间，欢迎点个 Star。发现哪里和实景不一样，可以在 [Issues](https://github.com/Jay1023CN/huangpu-bridges/issues) 附上桥名、画面和参考资料。
