@@ -26,11 +26,13 @@
 | **06 南浦大桥** · 浦西与浦东 | 双 H 形塔与浦西盘旋引桥 | [全景](bridges/nanpu/preview.jpg) · [近景](bridges/nanpu/detail.jpg) · [浦西盘旋引桥](bridges/nanpu/spiral.jpg) |
 | **07 杨浦大桥** · 杨浦滨江 | 菱形塔、扇形斜拉索与永安栈房 | [全景](bridges/yangpu/hero.jpg) · [近景](bridges/yangpu/detail.jpg) |
 
-**先看三处细节：** [南浦怎么盘旋接入城市](bridges/nanpu/spiral.jpg) · [闵浦二桥下层的地铁](bridges/minpu2/detail.jpg) · [卢浦船身的吃水线](bridges/lupu/waterline.jpg)
+**先看三处细节：** [南浦怎么盘旋接入城市](bridges/nanpu/spiral.jpg) · [闵浦二桥下层的地铁](bridges/minpu2/detail.jpg) · [徐浦 A 形塔的桥名](bridges/xupu/portal.jpg)
 
 这些图是 Blender 三维重建。航行船舶、车辆、绿化和远景建筑为情景重建，不代表实地当时状态。
 
 ## 下载模型
+
+卢浦场景里的[黄浦江散货船](bridges/lupu/freighter/)也提供独立模型。
 
 **BLEND** 用于编辑 Blender 场景；**GLB** 用于把单桥带进自己的场景。公开文件不含完整黄浦江沙盘或原始地理数据。
 
