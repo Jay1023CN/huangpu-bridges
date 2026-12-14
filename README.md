@@ -1,6 +1,6 @@
 <div align="center">
 
-[![把黄浦江搬上桌：南浦盘旋匝道、卢浦散货船、闵浦二桥下层轨道](media/readme/huangpu-cover.jpg)](#七桥相册)
+<a href="#七桥相册"><img src="media/readme/banner.svg" width="100%" alt="把黄浦江搬上桌：上海七座跨江桥梁，可编辑 Blender 工程与 GLB 模型"></a>
 
 # 把黄浦江搬上桌
 
@@ -13,6 +13,8 @@
 </div>
 
 ## 七桥相册
+
+[![把黄浦江搬上桌：南浦盘旋匝道、卢浦散货船、闵浦二桥下层轨道](media/readme/huangpu-cover.jpg)](media/seven-bridges-photo-gallery.jpg)
 
 按黄浦江上游到下游排列。点桥名直接跳到那一座。
 
