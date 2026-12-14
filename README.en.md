@@ -1,3 +1,5 @@
+<img src="media/readme/banner.svg" width="100%" alt="Huangpu Bridges: seven Shanghai crossings as editable Blender scenes and GLB models">
+
 # Huangpu Bridges
 
 [简体中文](README.md) · [Download the starter kit](downloads/huangpu-starter-kit.zip) · [Asset and license notes](ASSETS.md)
